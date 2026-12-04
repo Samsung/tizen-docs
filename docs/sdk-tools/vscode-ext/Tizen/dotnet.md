@@ -66,3 +66,14 @@ To configure the Tizen SDK path:
 3. After you select a path, the extension downloads and installs the required SDK resources to the chosen directory. You can monitor the download progress in the **Output** panel.
 
 Once the SDK resources are installed, the Tizen Extension is ready for application development.
+
+## Download and install the server manually
+
+If the extension's server download fails or stalls, for example because of a proxy issue, install the server manually:
+
+1. Close all VS Code windows before proceeding.
+2. Open `.tizen.path.config` in your home directory and copy the SDK path from its `url` field.
+3. Open the SDK directory and create a `server` folder if it does not already exist.
+4. Download the latest server ZIP for your operating system and architecture from [Tizen Extension downloads](https://download.tizen.org/sdk/tizen-extension/).
+5. Open the extracted folder and copy all of its contents into the `server` folder inside the SDK directory (`<SDK path>/server`) from step 3. If prompted to replace existing files, confirm the replacement.
+6. Reopen VS Code to use the installed server. The extension may automatically update the server again when a newer version becomes available.
