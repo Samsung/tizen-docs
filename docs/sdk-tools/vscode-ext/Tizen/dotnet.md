@@ -71,22 +71,9 @@ Once the SDK resources are installed, the Tizen Extension is ready for applicati
 
 If the extension's server download fails or stalls, for example because of a proxy issue, install the server manually:
 
-1. In VS Code, open the Extensions view, select **Tizen Extension**, and note its installed version. Close all VS Code windows before proceeding.
+1. Close all VS Code windows before proceeding.
 2. Open `.tizen.path.config` in your home directory and copy the SDK path from its `url` field.
 3. Open the SDK directory and create a `server` folder if it does not already exist.
-4. Download the server ZIP for your operating system and architecture from [Tizen Extension downloads](https://download.tizen.org/sdk/tizen-extension/) or other internal URL and extract it.
-5. Open the extracted folder and copy all of its contents into the `server` folder inside the SDK directory (`<SDK path>/server`) from step 3. If prompted to replace existing files, confirm the replacement. Make sure `server-info.json` and the launcher (`run.cmd` on Windows or `run.sh` on Linux and macOS) are directly inside the `server` folder.
-6. Open `selected-server.json` in the SDK directory. The extension normally creates it before downloading the server. Set `selection` to `"specific"` and `version` to the `version` in `server/server-info.json`; leave the existing extension version fields unchanged.
-
-   If `selected-server.json` does not exist, create it in the SDK directory with the following contents. Replace `CURRENT_EXTENSION_VERSION` with the version noted in step 1 and `SERVER_VERSION` with the version from `server/server-info.json`:
-
-   ```json
-   {
-     "vscodeExtensionVersion": "CURRENT_EXTENSION_VERSION",
-     "vsExtensionVersion": "",
-     "selection": "specific",
-     "version": "SERVER_VERSION"
-   }
-   ```
-
-7. Reopen VS Code. When the VS Code extension version changes, the extension resets the selection to `latest` and may update the server automatically.
+4. Download the latest server ZIP for your operating system and architecture from [Tizen Extension downloads](https://download.tizen.org/sdk/tizen-extension/).
+5. Open the extracted folder and copy all of its contents into the `server` folder inside the SDK directory (`<SDK path>/server`) from step 3. If prompted to replace existing files, confirm the replacement.
+6. Reopen VS Code to use the installed server. The extension may automatically update the server again when a newer version becomes available.
