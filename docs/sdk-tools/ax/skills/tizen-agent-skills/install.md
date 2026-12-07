@@ -72,7 +72,7 @@ Without options, it installs the plugin for all four hosts. The script accepts t
 | Option | PowerShell | Meaning |
 |--------|------------|---------|
 | `--harness <name>` | `-Harness <name>` | Installs for one host only: `claude`, `cline`, `codex`, or `gemini`. |
-| `--ref <branch or tag>` | `-Ref <branch or tag>` | Downloads a branch or a release tag, for example `tizen-agent-skills-v1.7.0`, instead of `main`. |
+| `--ref <branch or tag>` | `-Ref <branch or tag>` | Downloads a branch or a release tag, for example `tizen-agent-skills-v1.9.0`, instead of `main`. |
 | `--keep` | `-Keep` | Keeps the download after a successful setup. |
 | `--skip-validation`, `--no-restart` | `-SkipValidation`, `-NoRestart` | Passed on to the setup script. |
 

@@ -4,7 +4,7 @@ Tizen Agent Skills (`tizen-agent-skills`) is Samsung's open-source collection of
 
 The collection works with Claude Code, Cline, Codex CLI, Gemini CLI, and Visual Studio Code. The `tizen-sdk-skills` plugin also ships as a standalone `tizen-sdk` command-line tool that runs the same automation without any AI assistant, which makes it useful in shell scripts and CI pipelines.
 
-Tizen Agent Skills is developed by Samsung and published under the Apache License 2.0 in the [tizen-agent-skills](https://github.com/Samsung/tizen-agent-skills) repository on GitHub. This section describes version 1.8.0, the twelfth release of the collection as a whole. Each plugin in the repository is versioned independently and has its own README and changelog.
+Tizen Agent Skills is developed by Samsung and published under the Apache License 2.0 in the [tizen-agent-skills](https://github.com/Samsung/tizen-agent-skills) repository on GitHub. This section describes version 1.9.0, the thirteenth release of the collection as a whole. Each plugin in the repository is versioned independently and has its own README and changelog.
 
 ## Plugins in this collection
 
@@ -12,7 +12,7 @@ The `tizen-agent-skills` repository contains one directory per plugin. Each plug
 
 | Plugin | What it does | Hosts |
 |--------|--------------|-------|
-| [`tizen-sdk-skills`](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.md) | Automates the Tizen SDK end to end: SDK install, project creation and build, emulator and device management, app installation, remote debugging (GDB / netcoredbg / CDP), certificates, dlog analysis, and Playwright testing. 33 skills, 27 agents, a standalone `tizen-sdk` CLI, and the Tizen AI Extension for VS Code. | Claude Code, Cline, Codex CLI, VS Code, standalone CLI |
+| [`tizen-sdk-skills`](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.md) | Automates the Tizen SDK end to end: SDK install, project creation and build, emulator and device management, app installation, remote debugging (GDB / netcoredbg / CDP), certificates, dlog analysis, and Playwright testing. 34 skills, 28 agents, a standalone `tizen-sdk` CLI, and the Tizen AI Extension for VS Code. | Claude Code, Cline, Codex CLI, VS Code, standalone CLI |
 | [`tizen-action-skills`](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-action-skills/README.md) | Builds Tizen Action Framework providers: picks a default Action category or authors custom `.action`/`.entity` schemas, generates `actionc`/TIDL stubs for C#, C++, JavaScript or Flutter-Tizen/Dart, registers provider metadata, and verifies with `action-tool`. 1 skill. | Claude Code |
 
 The rest of this section focuses on the `tizen-sdk-skills` plugin, which covers the application development lifecycle. For the `tizen-action-skills` plugin, see its [README on GitHub](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-action-skills/README.md).
@@ -25,13 +25,13 @@ The rest of this section focuses on the `tizen-sdk-skills` plugin, which covers 
 
 ## What you can do with it
 
-The `tizen-sdk-skills` plugin covers the whole application development lifecycle with 33 skills:
+The `tizen-sdk-skills` plugin covers the whole application development lifecycle with 34 skills:
 
 - **Set up the environment**: check Node.js and free disk space, install the Tizen SDK from the public CDN or from your own package repository, install platform, emulator, mobile, and TV SDK packages, add custom rootstraps, update packages, and set up the .NET workload.
 - **Create and build projects**: scaffold Native, .NET, Web, RPK resource, TV, and Platform projects from the templates in your installed SDK, import an existing `.wgt` archive as a project, and build `.tpk`, `.wgt`, `.rpk`, or `.rpm` packages.
 - **Manage emulators and devices**: create emulator images with the screen size you want, launch and stop them, find connected devices, connect a TV over the network instead of USB, take screenshots, and control a running emulator through the Emulator Control Panel, for example its battery level.
 - **Install and run apps**: install a package on the emulator or device and launch it, push and pull files, and run everyday `sdb` actions such as port forwarding or rebooting.
-- **Debug and analyze**: set up remote debugging with GDB for Native apps, netcoredbg for .NET apps, and Remote Web Inspector or Chrome DevTools Protocol (CDP) for Web apps. Collect device logs (dlog) and kernel logs and get an automatic crash and exception analysis. Report a symptom such as high CPU usage or a video that does not play, and the analyzer runs evidence probes, collects logs while you reproduce the problem, and reports the likely root cause.
+- **Debug and analyze**: set up remote debugging with GDB for Native apps, netcoredbg for .NET apps, and Remote Web Inspector or Chrome DevTools Protocol (CDP) for Web apps. Collect device logs (dlog) and kernel logs and get an automatic crash and exception analysis. Report a symptom such as high CPU usage or a video that does not play, and the analyzer runs evidence probes, collects logs while you reproduce the problem, and reports the likely root cause. Profile a Native app on a device for memory errors and leaks with AddressSanitizer (ASan) or LeakSanitizer (LSan).
 - **Test**: scaffold and run Playwright tests against a Tizen Web app over CDP, and create, build, and run Google Test (gtest) unit tests for a Native app.
 - **Sign**: generate author certificates, choose distributor certificates, manage signing profiles, and issue Samsung certificates for TV targets.
 - **Hand work over between assistants**: pick up a Tizen project where another assistant, such as Claude Code or Codex CLI, left off, from notes that record each build, install, and device action.
@@ -137,6 +137,24 @@ Each request is routed to a skill such as `tizen-sdk-install`, `tizen-create-pro
 ## Release history
 
 This section documents what changed in each release of the `tizen-agent-skills` collection. Each plugin in the repository is versioned independently; for the full plugin changelogs, see [tizen-sdk-skills](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/CHANGELOG.md) and [tizen-action-skills](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-action-skills/CHANGELOG.md) on GitHub.
+
+### v1.9.0 (2026-12-07)
+
+The thirteenth unified release. It ships `tizen-sdk-skills` 1.12.0 and `tizen-action-skills` 1.0.0. It adds the `tizen-sanitizer` skill, which profiles a Native app on a device for memory errors and leaks with AddressSanitizer (ASan) or LeakSanitizer (LSan). `--arch` now builds Native `.tpk` packages for the requested CPU, a Native build on an Apple Silicon Mac stops early with a clear message when the SDK toolchain cannot start, and listing the app templates is faster.
+
+#### tizen-sdk-skills plugin
+- Plugin version bumped from 1.11.0 to 1.12.0.
+- Tizen AI Extension (vsix) 1.12.0 and the standalone CLI bundle `tizen-sdk-v1.12.0.zip` released alongside.
+- The skill count is now 34 and the agent count 28. The standalone CLI still has 37 commands; `tizen-sanitizer` has no command of its own.
+
+#### Added
+- **`tizen-sanitizer` skill and agent: ASan and LSan for Native apps.** Ask "Check my native app for memory leaks with LSan" or "Run ASan on this app". The skill checks that the project is a Native Debug build that uses a supported compiler: GCC for platform 10.0 and later, LLVM for 9.0 and earlier. It adds the sanitizer flags to `tizen_native_project.yaml` for one instrumented build, installs and launches the app on the device, and removes the flags again. While you use the app, the errors are logged on the device. When you say you are done, the skill pulls the report into the project as `reportASAN.txt`, uninstalls the instrumented package, and returns the errors with their stack frames and the `file:line:column` locations in your code. If a run is interrupted, the next run restores the project file first. You can also analyze an existing `reportASAN.txt` again without a device. Real devices only; emulators are not supported.
+- **Apple Silicon toolchain check.** On an Apple Silicon Mac, the Intel GCC toolchains in the Tizen SDK look for libraries at Intel Homebrew paths that do not exist, so every compile used to fail with `internal compiler error: Abort trap: 6`. A Native build now compiles a small test file first and stops with `toolchain_host_libs_missing` (`TIZEN_SDK_BUILD_E003`). The message gives the command that confirms the cause and the ways to fix the SDK host. See [troubleshooting](troubleshooting.md#a-native-build-stops-on-an-apple-silicon-mac-with-a-toolchain-error).
+- **Reviewing gtest results.** The `tizen-gtest` skill explains how to read the test output: which test passed or failed, the `file:line` of each failure, and how to rerun only the failed tests with `--gtest_filter`.
+
+#### Fixes
+- **`--arch` builds Native `.tpk` packages for that CPU.** It used to apply only to Platform (GBS) builds, so `--arch armv7l` on a Native project still produced an x86_64 package. The build now writes the architecture into `tizen_native_project.yaml` (`armv7l` becomes `arm`, `i586` becomes `x86`) before it builds. The value stays in the file for later builds, and the result warns about it; build with `--arch x86_64` to return to the emulator. If the build fails, for example `i586` on Tizen 10.0, which has no x86 rootstrap, the previous value is restored. Without `--arch`, a Native build uses the architecture already in the file.
+- **Listing app templates is faster.** `list-templates` reads the SDK's template list once instead of up to seven times. On a Windows PC the listing went from about 51 seconds to 21 seconds.
 
 ### v1.8.0 (2026-11-27)
 
