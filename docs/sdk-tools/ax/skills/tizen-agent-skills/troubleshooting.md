@@ -242,6 +242,19 @@ node bin/tizen-sdk.js --doctor
 
 **How to resolve:** Update the plugin to version 1.5.0 or later. When the assistant asks for consent, confirm, or run the command from `suggested_fix.command`, which re-runs the launch with the consent flags. If you need the old behavior, set `TIZEN_TV_V2_LAUNCH=off`.
 
+## A Native build stops on an Apple Silicon Mac with a toolchain error
+
+**When you see this:** Building a Native project on an Apple Silicon Mac fails with the category `toolchain_host_libs_missing` (`TIZEN_SDK_BUILD_E003`). Before version 1.12.0 of the plugin, the same problem appeared as `internal compiler error: Abort trap: 6` on the first source file.
+
+**What it means:** The GCC toolchains in the Tizen SDK are Intel (x86_64) programs that load libraries from Intel Homebrew paths such as `/usr/local/opt/isl/lib/libisl.23.dylib` and `/usr/local/opt/zstd/lib/libzstd.1.dylib`. Those paths do not exist on an Apple Silicon Mac, so the compiler is stopped as soon as it starts. Every GCC toolchain in the SDK is affected, so changing `--arch` does not help. The project itself is fine.
+
+**How to resolve:** Fix the SDK host, not the project. The error message in the result gives a command that shows the underlying `dyld: Library not loaded` error, and the ways to fix it:
+
+- Install the missing libraries at the exact paths the toolchain expects. This needs administrator rights and an x86_64 build of isl 0.22; installing the current Homebrew `isl` is not enough, because it provides a different library version.
+- Without administrator rights, point the toolchain binaries at replacement libraries, as the message describes step by step.
+
+Setting `DYLD_FALLBACK_LIBRARY_PATH` does not work, because the SDK's build tools drop that variable. An SDK package update can overwrite a patched toolchain. If the same error returns after an update, apply the fix again.
+
 ## The assistant stops after starting log collection
 
 **When you see this:** After you report a problem, the assistant starts the log collectors and ends its turn with two options, "Done, the symptom occurred" and "Nothing happened", without analyzing anything.

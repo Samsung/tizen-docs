@@ -1,6 +1,6 @@
 # Tizen Agent Skills reference
 
-Tizen Agent Skills provides 33 skills. Each skill is triggered by natural language in your AI coding assistant, and most skills also exist as an agent that can run as a separate task. The standalone `tizen-sdk` CLI exposes the same functionality as 37 commands. This page lists every skill grouped by task, with an example of how to ask for it.
+Tizen Agent Skills provides 34 skills. Each skill is triggered by natural language in your AI coding assistant, and most skills also exist as an agent that can run as a separate task. The standalone `tizen-sdk` CLI exposes the same functionality as 37 commands. This page lists every skill grouped by task, with an example of how to ask for it.
 
 All skills return a Standard JSON Envelope. If a step fails, the envelope includes an error code and, when possible, a suggested fix. See [How it works](index.md#how-it-works).
 
@@ -49,6 +49,8 @@ Notes:
 - Native projects created for Tizen 11.0 or later from the plugin's Basic UI template get the API version of the selected profile in `tizen-manifest.xml`. Listing the templates again repairs a copy that an earlier plugin version created with the wrong API version.
 - Creating a project with `--force` validates the name, template, and target path before it removes an existing project directory.
 - Deleting a project runs on the SDK side and refuses any directory that does not contain a Tizen project marker.
+- A build targets one CPU architecture. Ask for `armv7l`, `aarch64`, `i586`, or `x86_64` (for example "Build this native app for aarch64"). For a Native project the architecture is written into `tizen_native_project.yaml` (`armv7l` becomes `arm`, `i586` becomes `x86`) and stays there for later builds; build for `x86_64` to return to the emulator. If the build fails, the previous value is restored. A Platform project builds `x86_64` unless you ask otherwise. .NET, Web, and RPK projects ignore the architecture.
+- On an Apple Silicon Mac, a Native build first checks that the SDK's GCC toolchain can start, and stops with `toolchain_host_libs_missing` if it cannot. See [Troubleshooting](troubleshooting.md#a-native-build-stops-on-an-apple-silicon-mac-with-a-toolchain-error).
 
 ## Emulators and devices
 
@@ -83,10 +85,12 @@ Notes:
 | `tizen-dotnet-debug` | Sets up remote debugging for a .NET app with netcoredbg: installs the debugger on the device on demand, starts the app, and gives you either an attach command or a Debug Adapter Protocol server for Visual Studio Code. When the project directory is known, it writes `.vscode/launch.json` and `tasks.json` for you. Requires a Debug build. | "Debug this .NET app" |
 | `tizen-webapp-debug` | Launches a Web app in debug mode, forwards the Remote Web Inspector port, verifies the CDP endpoint, and returns snippets for Chrome DevTools and Playwright. | "Debug this web app" |
 | `tizen-dlog-analyzer` | Dumps, saves, or clears the device log buffer, collects device, app, and kernel logs in the background, detects crashes and exceptions, and suggests root causes. Investigates a reported symptom with evidence probes for CPU, memory, freezes, media, and graphics, and can take and compare system snapshots. | "The app crashed. Analyze the logs" |
+| `tizen-sanitizer` | Profiles a Native app on a device for memory errors and leaks with AddressSanitizer (ASan) or LeakSanitizer (LSan): builds an instrumented Debug package, installs and launches it, and after you use the app, pulls `reportASAN.txt` into the project and returns the errors with stack frames and the source locations in your code. Can also analyze an existing report without a device. | "Check my native app for memory leaks with LSan" |
 
 Notes:
 
 - Each debugging skill is bound to one app type. GDB works only for Native apps, netcoredbg only for .NET apps, and Remote Web Inspector only for Web apps. The skills refuse the wrong project type.
+- `tizen-sanitizer` works only for Native projects with a Debug build on a real device, not on the emulator. The compiler must be GCC for platform 10.0 and later, or LLVM for 9.0 and earlier. The sanitizer flags are added to `tizen_native_project.yaml` only for the instrumented build and removed afterward, also when an earlier run was interrupted. The skill has no command in the standalone `tizen-sdk` CLI.
 - Any report of a crash, freeze, high CPU or memory usage, slow emulator, or video or audio that does not play is routed to `tizen-dlog-analyzer` first, even if you do not mention logs and even if you mention the emulator or a device.
 - For a symptom report, the analyzer first runs a one-shot investigation that matches your words to probe bundles. It then starts the log collectors, including the kernel log collector for platform-level symptoms, and hands the device back to you so that you can reproduce the problem. Tell it whether the problem occurred or nothing happened. It then stops the collectors and analyzes the errors first, the crash detections second, and the kernel findings third, and only widens to the full app log if the symptom is still unexplained. The final report is always rendered in English and Korean.
 - Collected logs are stored in the SDK data directory under `dloganalyzer/`, for example `<sdk>-data/dloganalyzer/app/<app-id>/`. The SDK path must therefore be configured before you collect logs. If it is not, the skill returns `sdk_path_not_set`, and `tizen-sdk-init` fixes it. Only temporary files such as the one-shot log dump stay in the system temporary directory.

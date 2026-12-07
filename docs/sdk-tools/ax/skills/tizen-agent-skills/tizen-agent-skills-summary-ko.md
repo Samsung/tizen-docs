@@ -112,6 +112,26 @@ Tizen Agent Skills는 AI 에이전트를 위한 전문 기능 모음으로, Tize
 
 ---
 
+## v1.9.0 변경 사항 (2026-12-07)
+
+tizen-agent-skills v1.9.0은 `tizen-sdk-skills` 1.12.0과 `tizen-action-skills` 1.0.0을 포함하는 열세 번째 통합 릴리스입니다. 디바이스에서 네이티브 앱의 메모리 오류와 누수를 AddressSanitizer(ASan)·LeakSanitizer(LSan)로 검사하는 `tizen-sanitizer` 스킬을 추가했습니다. `--arch`로 네이티브 `.tpk`를 원하는 CPU용으로 빌드할 수 있게 했고, Apple Silicon Mac에서 SDK 툴체인이 실행되지 않으면 네이티브 빌드가 명확한 메시지와 함께 바로 중단되며, 앱 템플릿 목록 조회가 빨라졌습니다.
+
+### tizen-sdk-skills 플러그인
+- 플러그인 버전 1.11.0 → 1.12.0으로 상향
+- Tizen AI Extension(vsix) 1.12.0 및 독립 실행형 CLI 번들 `tizen-sdk-v1.12.0.zip` 동반 릴리스
+- 스킬 34개, 에이전트 28개. 독립 실행형 CLI 명령은 37개 그대로(`tizen-sanitizer`는 전용 명령 없음)
+
+### 추가
+- **`tizen-sanitizer` 스킬·에이전트(네이티브 앱 ASan/LSan)**: "LSan으로 네이티브 앱 메모리 누수 검사해줘", "이 앱에 ASan 돌려줘" 같은 요청을 처리. 네이티브 Debug 빌드인지, 지원 컴파일러(플랫폼 10.0 이상은 GCC, 9.0 이하는 LLVM)인지 확인한 뒤 `tizen_native_project.yaml`에 sanitizer 플래그를 넣어 한 번 계측 빌드하고, 디바이스에 설치·실행한 다음 플래그를 다시 제거. 앱을 사용하는 동안 오류가 디바이스에 기록되고, 끝났다고 알리면 보고서를 프로젝트에 `reportASAN.txt`로 가져오고 계측 패키지를 제거한 뒤 오류, 스택 프레임, 내 코드의 `file:line:column` 위치를 돌려줌. 중단된 실행이 있으면 다음 실행이 프로젝트 파일부터 복구. 기존 `reportASAN.txt`는 디바이스 없이 다시 분석 가능. 실제 디바이스 전용(에뮬레이터 미지원)
+- **Apple Silicon 툴체인 사전 확인**: Apple Silicon Mac에서 Tizen SDK의 Intel GCC 툴체인은 존재하지 않는 Intel Homebrew 경로의 라이브러리를 찾기 때문에 모든 컴파일이 `internal compiler error: Abort trap: 6`로 실패했음. 이제 네이티브 빌드가 작은 테스트 파일을 먼저 컴파일해 보고 `toolchain_host_libs_missing`(`TIZEN_SDK_BUILD_E003`)으로 중단하며, 메시지에 원인 확인 명령과 SDK 호스트 수정 방법을 제공
+- **gtest 결과 검토 방법**: `tizen-gtest` 스킬이 테스트 출력 읽는 법(통과·실패 항목, 실패한 `file:line`, `--gtest_filter`로 실패한 테스트만 다시 실행)을 안내
+
+### 수정 사항
+- **`--arch`가 네이티브 `.tpk`도 해당 CPU용으로 빌드**: 이전에는 Platform(GBS) 빌드에만 적용되어 네이티브 프로젝트에 `--arch armv7l`을 줘도 x86_64 패키지가 나왔음. 이제 빌드 전에 아키텍처를 `tizen_native_project.yaml`에 기록(`armv7l` → `arm`, `i586` → `x86`). 값은 이후 빌드에도 유지되며 결과에 경고가 표시됨. 에뮬레이터용으로 돌아가려면 `--arch x86_64`로 빌드. Tizen 10.0에서 x86 rootstrap이 없는 `i586`처럼 빌드가 실패하면 이전 값으로 복구. `--arch`가 없으면 파일에 있는 아키텍처를 사용
+- **앱 템플릿 목록 조회 속도 개선**: `list-templates`가 SDK 템플릿 목록을 최대 일곱 번이 아니라 한 번만 읽음. Windows PC에서 약 51초 → 21초
+
+---
+
 ## v1.8.0 변경 사항 (2026-11-27)
 
 tizen-agent-skills v1.8.0은 `tizen-sdk-skills` 1.11.0과 `tizen-action-skills` 1.0.0을 포함하는 열두 번째 통합 릴리스입니다. 실행 중인 에뮬레이터를 Emulator Control Panel로 제어하는 `tizen-ecp`, 네이티브 앱의 Google Test 단위 테스트를 실행하는 `tizen-gtest`, 공개 가이드를 근거로 사용법 질문에 답하는 `tizen-guide` 스킬을 추가했습니다. 에뮬레이터 생성에서 SDK 자체의 기본 에뮬레이터를 만들 수 있게 했고, `TIZEN_SDK_PATH`가 설정된 SDK 경로를 따르도록 했습니다.
