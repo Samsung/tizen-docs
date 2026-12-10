@@ -78,6 +78,7 @@ The following list defines Tizen Native API. The list describes the API modules 
 
   | API submodule | Functionality                                    | API reference | Guide   |
   | ------------- | ------------------------------------------------ | ------------- | ------- |
+  | Context Engine | Reads context data collected on the device and monitors changes to that data. | &mdash; | [Context Engine](connectivity/context-engine.md) |
   | Contextual History   | Allows you to query statistics and patterns derived from contextual history data. | [Latest](../api/common/latest/group__CAPI__CONTEXT__HISTORY__MODULE.html) | [Contextual Device Usage History Data](personal/context.md) |
   | Contextual Trigger   | Provides a way to define rules, each of which can trigger a specified action when the rule is satisfied. | [Latest](../api/common/latest/group__CAPI__CONTEXT__TRIGGER__MODULE.html) | [Contextual System Event Trigger](alarm/trigger.md) |
 
