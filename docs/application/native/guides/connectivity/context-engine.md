@@ -12,11 +12,13 @@ The Context Engine API is available since Tizen 10.1. Declare the base privilege
 </privileges>
 ```
 
-Include the Context Engine header in your application. The examples also use the standard I/O library for diagnostics.
+Include `<context_engine.h>` to use the Context Engine API. The examples also include `<dlog.h>` to log errors with `dlog_print()`.
 
 ```c
 #include <context_engine.h>
-#include <stdio.h>
+#include <dlog.h>
+
+#define CONTEXT_LOG_TAG "ContextEngineGuide"
 ```
 
 ## Connecting to the Context Engine
@@ -46,12 +48,12 @@ on_connection_changed(bool is_connected, void *user_data)
 
     int ret = read_context();
     if (ret != CONTEXT_ENGINE_ERROR_NONE)
-        fprintf(stderr, "Context lookup failed (%d)\n", ret);
+        dlog_print(DLOG_ERROR, CONTEXT_LOG_TAG, "Context lookup failed (%d)", ret);
 
     ret = monitor_context();
     subscribed = (ret == CONTEXT_ENGINE_ERROR_NONE);
     if (!subscribed)
-        fprintf(stderr, "Context subscription failed (%d)\n", ret);
+        dlog_print(DLOG_ERROR, CONTEXT_LOG_TAG, "Context subscription failed (%d)", ret);
 }
 
 static int
@@ -102,7 +104,7 @@ static bool
 on_key_failure(const char *key, context_engine_error_e error,
                const char *message, void *user_data)
 {
-    fprintf(stderr, "Context key %s failed (%d): %s\n", key, error, message);
+    dlog_print(DLOG_ERROR, CONTEXT_LOG_TAG, "Context key %s failed (%d): %s", key, error, message);
     return true;
 }
 ```
@@ -196,5 +198,3 @@ stop_engine(void)
 
 - Dependencies
   - Since Tizen 10.1
-- API References
-  - [Context Engine API](../../api/common/latest/group__CAPI__CONTEXT__ENGINE__MODULE.html)
