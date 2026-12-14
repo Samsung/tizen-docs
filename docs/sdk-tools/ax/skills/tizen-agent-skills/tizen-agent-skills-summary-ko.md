@@ -112,6 +112,34 @@ Tizen Agent Skills는 AI 에이전트를 위한 전문 기능 모음으로, Tize
 
 ---
 
+## v1.10.0 변경 사항 (2026-12-14)
+
+tizen-agent-skills v1.10.0은 `tizen-sdk-skills` 1.13.0과 `tizen-action-skills` 1.0.0을 포함하는 열네 번째 통합 릴리스입니다. Tizen AI Extension이 Visual Studio Code 명령 팔레트에서 `tizen-sdk` CLI를 실행할 수 있게 되었습니다. 에뮬레이터가 하나도 없을 때 에뮬레이터 실행이 먼저 에뮬레이터를 만들고, Windows에서 에뮬레이터 실행이 실패하면 원인을 알려 줍니다. SDK 설치 시 SDK 패키지에 포함된 설치 스크립트를 실행하고, Ubuntu에서는 SDK에 필요한 호스트 패키지도 설치합니다.
+
+### tizen-sdk-skills 플러그인
+- 플러그인 버전 1.12.0 → 1.13.0으로 상향
+- Tizen AI Extension(vsix) 1.13.0 및 독립 실행형 CLI 번들 `tizen-sdk-v1.13.0.zip` 동반 릴리스
+- 스킬 34개, 에이전트 28개, 독립 실행형 CLI 명령 37개로 변동 없음
+
+### 추가
+- **VS Code 명령 팔레트에서 `tizen-sdk` 명령 실행**: **Tizen AI: Run SDK Command...**로 모든 `tizen-sdk` 명령을 실행하고, **Install SDK**, **Install TV SDK**, **Create Project**, **List Templates**, **Build Project**, **Install App**, **List Devices**, **Launch Emulator**로 자주 쓰는 명령을 바로 실행. 명령의 모든 옵션을 선택할 수 있고, 진행 알림에서 취소할 수 있으며, 로그는 **Tizen AI: SDK** 출력 채널에 기록. 신뢰할 수 있는 작업 영역에서만 실행. 명령별 설명은 GitHub의 [명령 팔레트 가이드](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/vscode/docs/command-palette-guide.ko.md) 참고
+- **관리자 권한 단계를 터미널에서 열기**: 설치 후 관리자 권한이 필요한 단계가 남으면 명령 팔레트 결과에서 **Open in Terminal**을 제공하며, 명령을 실행하지 않고 새 터미널에 입력만 해 줌. Windows에서는 관리자 PowerShell용 **Copy Admin Command**를 제공
+- **에뮬레이터가 없으면 Launch Emulator가 만들어서 실행**: 에뮬레이터가 하나도 없는 SDK에서 이름 없이 실행하면 설치된 최신 플랫폼에 1080 화면의 `tizen-vm`(TV 프로필은 `tv-vm`)을 만들어 부팅. **Tizen AI: Launch Emulator**에도 적용. 기존 에뮬레이터 중 요청한 프로필이 없거나 없는 이름을 지정한 경우는 여전히 오류
+- **SDK 패키지 설치 스크립트 실행**: SDK 설치와 `tizen-update-package`가 SDK 패키지에 포함된 설치 스크립트 중 SDK 폴더나 셸 프로필만 바꾸는 스크립트를 실행. 에뮬레이터 네트워크, KVM, HAXM 설정처럼 관리자 권한이 필요한 스크립트는 실행하지 않고 직접 실행할 명령을 결과에 제공
+- **Ubuntu 호스트 패키지 설치**: Ubuntu에서 SDK 설치가 SDK에 명시된 호스트 패키지(예: 에뮬레이터용 `libsdl1.2debian`, `bridge-utils`)를 root 또는 암호 없는 `sudo`로 실행될 때 설치. 그렇지 않으면 `sudo apt-get install` 명령을 출력하고 SDK 설치는 그대로 완료
+
+### 변경
+- **확장 설치 명령 이름 변경**: **Install / Re-sync**, **Show Install Status**, **Remove Installed Files**, **Show Log** → **Install / Re-sync Skills**, **Show Skill Install Status**, **Remove Installed Skills**, **Show Skill Install Log**
+
+### 수정 사항
+- **Windows 에뮬레이터 실행 실패 원인 안내**: 이전에는 `Error: Failed to start this VM.`에서 멈췄음. 이제 스킨 누락, `emulator-v2` 프로그램 누락, 다른 SDK 설치의 기본 이미지로 만든 에뮬레이터 중 원인과 해결 방법을 알려 주고, 해당 실행의 `emulator.log` 마지막 15줄을 포함
+- **스크립트 설치 시 플러그인 캐시 버전을 하나만 유지**: 설치 스크립트가 새 버전을 복사한 뒤 `~/<dot-dir>/plugins/cache/tizen-platform/tizen-sdk-skills/` 아래의 이전 버전 폴더를 삭제(Tizen AI Extension과 같은 동작). 업데이트 중 열려 있던 어시스턴트 세션은 다시 시작 필요
+- **VS Code 창 하나만 설치 진행**: 확장 업데이트 후 열려 있는 모든 창이 동시에 자동 동기화를 시작해 일부 스킬과 에이전트가 빠질 수 있었음. 이제 다른 설치가 진행 중이면 해당 창은 동기화를 건너뜀
+- **패키지 목록 다운로드 연결 제한 180초**: 플랫폼, 에뮬레이터, 모바일, TV SDK, 패키지 업데이트 설치가 응답 없는 서버에 180초 후 연결을 포기. 데이터를 계속 받는 느린 다운로드는 끊지 않음
+- **`tizen-sanitizer` symbolizer 경고 수정**: `llvm-symbolizer`가 없을 때 SDK에 없는 패키지 대신 SDK의 `tools/user-demand/symbolizer_<version>_<arch>.tar.gz`를 안내
+
+---
+
 ## v1.9.0 변경 사항 (2026-12-07)
 
 tizen-agent-skills v1.9.0은 `tizen-sdk-skills` 1.12.0과 `tizen-action-skills` 1.0.0을 포함하는 열세 번째 통합 릴리스입니다. 디바이스에서 네이티브 앱의 메모리 오류와 누수를 AddressSanitizer(ASan)·LeakSanitizer(LSan)로 검사하는 `tizen-sanitizer` 스킬을 추가했습니다. `--arch`로 네이티브 `.tpk`를 원하는 CPU용으로 빌드할 수 있게 했고, Apple Silicon Mac에서 SDK 툴체인이 실행되지 않으면 네이티브 빌드가 명확한 메시지와 함께 바로 중단되며, 앱 템플릿 목록 조회가 빨라졌습니다.
