@@ -4,7 +4,7 @@ Tizen Agent Skills (`tizen-agent-skills`) is Samsung's open-source collection of
 
 The collection works with Claude Code, Cline, Codex CLI, Gemini CLI, and Visual Studio Code. The `tizen-sdk-skills` plugin also ships as a standalone `tizen-sdk` command-line tool that runs the same automation without any AI assistant, which makes it useful in shell scripts and CI pipelines.
 
-Tizen Agent Skills is developed by Samsung and published under the Apache License 2.0 in the [tizen-agent-skills](https://github.com/Samsung/tizen-agent-skills) repository on GitHub. This section describes version 1.9.0, the thirteenth release of the collection as a whole. Each plugin in the repository is versioned independently and has its own README and changelog.
+Tizen Agent Skills is developed by Samsung and published under the Apache License 2.0 in the [tizen-agent-skills](https://github.com/Samsung/tizen-agent-skills) repository on GitHub. This section describes version 1.10.0, the fourteenth release of the collection as a whole. Each plugin in the repository is versioned independently and has its own README and changelog.
 
 ## Plugins in this collection
 
@@ -49,7 +49,7 @@ You can use Tizen Agent Skills from any of the following environments. The same 
 | Cline | Skills, guard hooks, and an always-on rules file | Long-running installs run as a detached process. The assistant checks the status a few times, then hands control back to you. Ask for the install progress to continue. Hooks are not active on Windows; the rules file covers that case. On Windows, each skill carries a separate runner lookup for the cmd.exe and PowerShell terminals. |
 | Codex CLI | Skills, agents in TOML format, hooks, and a guard section in `AGENTS.md` | Hooks must be trusted once with the `/hooks` command after installation. |
 | Gemini CLI | Skills, agents, a BeforeTool hook adapter, and a guard section in `GEMINI.md` | |
-| Visual Studio Code | The Tizen AI Extension installs and synchronizes the plugin for Claude Code, Cline, and Codex CLI from inside the editor | No scripts to run. Uninstalling the extension removes everything it installed. |
+| Visual Studio Code | The Tizen AI Extension installs and synchronizes the plugin for Claude Code, Cline, and Codex CLI from inside the editor, and runs the bundled `tizen-sdk` CLI from the Command Palette | No scripts to run. Uninstalling the extension removes everything it installed. The SDK commands, such as Install SDK, Create Project, Build Project, and Launch Emulator, work without an AI assistant. |
 | Standalone `tizen-sdk` CLI | A single executable bundle of all 37 commands | No AI assistant needed. Prints machine-readable JSON, so it fits shell scripts and CI. |
 
 Windows, Linux, and macOS are supported. The log analyzer binary used by `tizen-dlog-analyzer` ships for Linux, Windows, and macOS (Intel and Apple Silicon). The Tizen emulator can also run inside Windows Subsystem for Linux (WSL2) with some extra configuration, which is described in the project repository.
@@ -137,6 +137,32 @@ Each request is routed to a skill such as `tizen-sdk-install`, `tizen-create-pro
 ## Release history
 
 This section documents what changed in each release of the `tizen-agent-skills` collection. Each plugin in the repository is versioned independently; for the full plugin changelogs, see [tizen-sdk-skills](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/CHANGELOG.md) and [tizen-action-skills](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-action-skills/CHANGELOG.md) on GitHub.
+
+### v1.10.0 (2026-12-14)
+
+The fourteenth unified release. It ships `tizen-sdk-skills` 1.13.0 and `tizen-action-skills` 1.0.0. The Tizen AI Extension now runs the `tizen-sdk` CLI from the Visual Studio Code Command Palette. Launching an emulator creates one when the SDK has none, and a failed emulator launch on Windows reports the cause. The SDK installer runs the setup scripts that come with the SDK packages and, on Ubuntu, installs the host packages the SDK needs.
+
+#### tizen-sdk-skills plugin
+- Plugin version bumped from 1.12.0 to 1.13.0.
+- Tizen AI Extension (vsix) 1.13.0 and the standalone CLI bundle `tizen-sdk-v1.13.0.zip` released alongside.
+- The counts are unchanged: 34 skills, 28 agents, and 37 standalone CLI commands.
+
+#### Added
+- **`tizen-sdk` commands in the Visual Studio Code Command Palette.** **Tizen AI: Run SDK Command...** runs any `tizen-sdk` command. **Install SDK**, **Install TV SDK**, **Create Project**, **List Templates**, **Build Project**, **Install App**, **List Devices**, and **Launch Emulator** run the common ones directly. Every option of a command is offered, a progress notification lets you cancel, and the output goes to the **Tizen AI: SDK** output channel. The commands run only in a trusted workspace. See [Visual Studio Code](install.md#visual-studio-code) and the [Command Palette guide](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/vscode/docs/command-palette-guide.md) on GitHub.
+- **Administrator steps open in a terminal.** When an install leaves a step that needs administrator rights, the Command Palette result offers **Open in Terminal**, which types the command into a new terminal without running it. On Windows it offers **Copy Admin Command** instead, for an elevated PowerShell.
+- **Launch Emulator creates an emulator when there is none.** Launching without a name on an SDK that has no emulator at all creates `tizen-vm` (`tv-vm` for the TV profile) with a 1080 screen on the newest installed platform, and boots it. This also applies to **Tizen AI: Launch Emulator**. A missing profile among existing emulators and an emulator name that does not exist are still errors.
+- **The SDK installer runs the packages' setup scripts.** The SDK installer and `tizen-update-package` now run the install scripts that SDK packages carry, when a script changes only the SDK folder or your shell profile. Scripts that need administrator rights, such as the emulator networking, KVM, or HAXM setup, are not run; the result gives the command for you to run. See [troubleshooting](troubleshooting.md#an-sdk-install-asks-you-to-run-an-administrator-command).
+- **Ubuntu host packages.** On Ubuntu, the SDK installer installs the host packages that the SDK lists, for example `libsdl1.2debian` and `bridge-utils` for the emulator, when it runs as root or with passwordless `sudo`. Otherwise it prints the `sudo apt-get install` command and still finishes the install.
+
+#### Changed
+- **The extension's install commands name what they manage.** **Install / Re-sync**, **Show Install Status**, **Remove Installed Files**, and **Show Log** are renamed **Install / Re-sync Skills**, **Show Skill Install Status**, **Remove Installed Skills**, and **Show Skill Install Log**.
+
+#### Fixes
+- **A failed emulator launch on Windows says why.** The result used to stop at `Error: Failed to start this VM.` It now names the cause and the fix: a missing skin, a missing `emulator-v2` program, or an emulator created from another SDK installation. See [troubleshooting](troubleshooting.md#an-emulator-does-not-start-on-windows).
+- **Script installs keep one plugin cache version.** The setup scripts now remove the older version folders under `~/<dot-dir>/plugins/cache/tizen-platform/tizen-sdk-skills/` after copying the new version, as the Tizen AI Extension already did. Restart assistant sessions that were open during the update.
+- **Only one Visual Studio Code window installs at a time.** After an extension update, every open window used to start the automatic sync at once, which could leave some skills and agents missing. A window that finds another install running now skips its sync.
+- **Package-list downloads stop waiting for a server that does not answer.** The platform, emulator, mobile, TV SDK, and package update installers give up on a connection after 180 seconds. A slow download that keeps receiving data is not cut off.
+- **The `tizen-sanitizer` symbolizer warning points at a package that exists.** When `llvm-symbolizer` is missing, the warning now points at the SDK's `tools/user-demand/symbolizer_<version>_<arch>.tar.gz` instead of a package that the SDK does not ship.
 
 ### v1.9.0 (2026-12-07)
 

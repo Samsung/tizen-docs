@@ -91,6 +91,14 @@ node bin/tizen-sdk.js --doctor
 
 **How to resolve:** Free up space on the home drive, or install the SDK to another drive and register the path with `tizen-sdk-init`.
 
+## An SDK install asks you to run an administrator command
+
+**When you see this:** An SDK install or package update finishes with a warning that gives a command to run with administrator rights. On Ubuntu it can also be a `sudo apt-get install -y ...` command. In Visual Studio Code, the Command Palette result is a warning that offers **Open in Terminal**, or **Copy Admin Command** on Windows.
+
+**What it means:** The SDK itself is installed. Some SDK packages carry setup scripts that need `sudo` or an elevated prompt, for example the emulator networking setup in `<version>-emulator-qemu-x86`, `emulator-supplements`, `heaptrack-prerequisites`, `webkit-prerequisites`, and `intelhaxm`. The installer does not run them and keeps them under `<sdk>/.package/admin-scripts`. On Ubuntu, the installer also cannot install the host packages that the SDK lists, such as `libsdl1.2debian` and `bridge-utils`, unless it runs as root or with passwordless `sudo`.
+
+**How to resolve:** Run the command from the warning in a terminal: with `sudo` on Linux and macOS, or in an elevated PowerShell on Windows. Until you do, a status check of the install repeats the command. Packages that `apt` does not know on your Ubuntu version, such as `python2.7` on newer releases, are skipped with a warning.
+
 ## The tizen CLI command was blocked
 
 **When you see this:** The assistant reports that a `tizen` or `sdb` command was denied by a hook.
@@ -196,7 +204,7 @@ node bin/tizen-sdk.js --doctor
 
 ## Gemini CLI loses the Tizen skills after Codex CLI is removed
 
-**When you see this:** After you remove the Codex CLI installation, for example with **Tizen AI: Remove Installed Files** in Visual Studio Code, Gemini CLI no longer lists the Tizen skills.
+**When you see this:** After you remove the Codex CLI installation, for example with **Tizen AI: Remove Installed Skills** in Visual Studio Code, Gemini CLI no longer lists the Tizen skills.
 
 **What it means:** From version 1.6.0, Codex CLI and Gemini CLI share one copy of the skills in `~/.agents/skills`, and neither installation tracks the other. Removing one host's skills removes them for both.
 
@@ -300,7 +308,19 @@ Do not delete the lock file while its holder runs. Two collectors on the same di
 
 **What it means:** Before version 1.0.0 the runner used the first analyzer binary it found in the plugin caches, which could be an older version from an earlier plugin install. From version 1.0.0 the runner always uses the binary that ships with its own plugin version, and falls back to the newest cached version only when that binary is missing.
 
-**How to resolve:** Update the plugin and run the setup script again. You can also remove old version directories under `~/<dot-dir>/plugins/cache/tizen-platform/tizen-sdk-skills/` that you no longer need.
+**How to resolve:** Update the plugin and run the setup script again. From version 1.13.0, the setup scripts remove the older version directories under `~/<dot-dir>/plugins/cache/tizen-platform/tizen-sdk-skills/`, as the Tizen AI Extension does.
+
+## An emulator does not start on Windows
+
+**When you see this:** On Windows, launching an emulator fails, and `em-cli` reports `Error: Failed to start this VM.`
+
+**What it means:** Before version 1.13.0 of the plugin, the result stopped at that message. The result now reads that launch's part of `emulator.log`, includes its last 15 lines, and names the cause:
+
+- The emulator has no skin.
+- The `emulator-v2` program is missing from the SDK.
+- The emulator was created from the base image of another SDK installation.
+
+**How to resolve:** For a missing skin or a missing `emulator-v2` program, run the command in `suggested_fix`, which sets the skin or launches with `--emulator-path` pointing at the installed `emulator` program. For an emulator from another SDK installation, recreate it on the same platform and screen size, or install that platform first. Recreating an emulator deletes its data, so the assistant asks you before it does that.
 
 ## The emulator disappears after a reboot
 

@@ -72,7 +72,7 @@ Without options, it installs the plugin for all four hosts. The script accepts t
 | Option | PowerShell | Meaning |
 |--------|------------|---------|
 | `--harness <name>` | `-Harness <name>` | Installs for one host only: `claude`, `cline`, `codex`, or `gemini`. |
-| `--ref <branch or tag>` | `-Ref <branch or tag>` | Downloads a branch or a release tag, for example `tizen-agent-skills-v1.9.0`, instead of `main`. |
+| `--ref <branch or tag>` | `-Ref <branch or tag>` | Downloads a branch or a release tag, for example `tizen-agent-skills-v1.10.0`, instead of `main`. |
 | `--keep` | `-Keep` | Keeps the download after a successful setup. |
 | `--skip-validation`, `--no-restart` | `-SkipValidation`, `-NoRestart` | Passed on to the setup script. |
 
@@ -189,14 +189,30 @@ The **Tizen AI Extension** installs and synchronizes Tizen Agent Skills for Clau
 
 3. The extension installs the plugin automatically on activation. In the default `auto` mode it detects which hosts are present on your machine (`~/.claude`, `~/.cline`, `~/.codex`) and installs only for those. It also merges the Claude Code hooks into `settings.json` for you and backs up your original file once.
 
-The extension adds these commands to the Command Palette:
+The extension adds these commands to the Command Palette for the installed skills. They also appear in the **Tizen AI** view in the Activity Bar:
 
 | Command | Description |
 |---------|-------------|
-| **Tizen AI: Install / Re-sync** | Re-runs the installation. Safe to run at any time. |
-| **Tizen AI: Show Install Status** | Validates the installed files against the bundled version. |
-| **Tizen AI: Remove Installed Files** | Removes only the files the extension installed. |
-| **Tizen AI: Show Log** | Opens the install and validation log. |
+| **Tizen AI: Install / Re-sync Skills** | Re-runs the installation. Safe to run at any time. |
+| **Tizen AI: Show Skill Install Status** | Validates the installed files against the bundled version. |
+| **Tizen AI: Remove Installed Skills** | Removes only the files the extension installed. |
+| **Tizen AI: Show Skill Install Log** | Opens the install and validation log. |
+
+The extension also bundles the standalone `tizen-sdk` CLI and runs it with the Node.js that comes with Visual Studio Code, so you can work with the SDK without an AI assistant:
+
+| Command | Description |
+|---------|-------------|
+| **Tizen AI: Install SDK** | Installs the Tizen SDK. |
+| **Tizen AI: Install TV SDK** | Adds the Samsung TV SDK extension from the package repository, or offline from a local ZIP file. |
+| **Tizen AI: Create Project** | Creates an app from an SDK template. You choose the project type, the platform version, and the template, and you can open the project when it is created. |
+| **Tizen AI: List Templates** | Lists the project templates in the installed SDK. |
+| **Tizen AI: Build Project** | Builds and packages a project, with every build option such as `--build-type`, `--arch`, and `--sign-profile`. |
+| **Tizen AI: Install App** | Installs a package on a device or emulator, and optionally launches it. |
+| **Tizen AI: List Devices** | Lists the devices and emulators that `sdb` reports. |
+| **Tizen AI: Launch Emulator** | Starts an emulator. If the SDK has no emulator at all, it creates one first. |
+| **Tizen AI: Run SDK Command...** | Runs any `tizen-sdk` command and offers each of its options. |
+
+These commands run only in a trusted workspace. Each one shows a progress notification with a **Cancel** button and writes its log to the **Tizen AI: SDK** output channel. When an install leaves a step that needs administrator rights, the result offers **Open in Terminal**, or **Copy Admin Command** on Windows. For what each command asks and returns, see the [Command Palette guide](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/vscode/docs/command-palette-guide.md) ([Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/vscode/docs/command-palette-guide.ko.md)) on GitHub.
 
 And these settings:
 
@@ -273,7 +289,7 @@ The script downloads the bundle of the latest release, installs it into `~/.tize
 
 ## Update or remove
 
-The setup is idempotent. To update, pull the latest repository and run the same setup script again. The cache is replaced with a clean mirror, personal skill folders are replaced per skill, and the guard section in `AGENTS.md` or `GEMINI.md` is replaced in place without touching the rest of the file.
+The setup is idempotent. To update, pull the latest repository and run the same setup script again. The cache is replaced with a clean mirror, personal skill folders are replaced per skill, and the guard section in `AGENTS.md` or `GEMINI.md` is replaced in place without touching the rest of the file. From version 1.13.0 of the plugin, the setup scripts also remove the older version folders under `~/<dot-dir>/plugins/cache/tizen-platform/tizen-sdk-skills/`, as the Tizen AI Extension does. Restart assistant sessions that were open during the update.
 
 To remove a script-based installation, delete the following and then remove the plugin's hook entries from `settings.json` or `hooks.json` and its section from `AGENTS.md` or `GEMINI.md`:
 
