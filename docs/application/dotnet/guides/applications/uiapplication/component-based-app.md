@@ -1,8 +1,5 @@
 # Component Based Application
 
-> [!NOTE]
-> EFLComponentBasedApplication class and EFLWindowInfo class are deprecated since API Level 10 and will be removed in API Level 12.
-
 The component based application is one of the Tizen application models. This application model enables you to create an application that provides multiple components in one process.
 In the component based application model, there are three types of components. Each component type has its own life cycle. Named below are the components:
 
@@ -74,8 +71,6 @@ The following figure and table describe the component based application states:
 
 <a name="application_register"></a>
 ## Application event callbacks
-
-You can control the component based application execution by [managing the application state events](#application_monitoring).
 
 The following table lists the callbacks for the application state events:
 
@@ -314,36 +309,6 @@ To use the functions and data types of the [Tizen.Applications.ComponentBased.Co
 
 ```C#
 using Tizen.Applications.componentbased.common
-using Tizen.Applications.componentbased.default  // if you want to use ELFComponentBasedApplication
-```
-
-<a name="application_monitoring"></a>
-## Start component based application
-
-To start a component based application, you must register the component based application callbacks and start a main event loop as shown in the following code:
-
-```C#
-namespace CompBasedCsharp
-{
-    internal class App : EFLComponentBasedApplication
-    {
-        App(IDictionary<Type, string> typeInfo) : base(typeInfo)
-        {
-        }
-
-        static void Main(string[] args)
-        {
-            Elementary.Initialize();
-            Elementary.ThemeOverlay();
-            IDictionary<Type, string> typeInfo = new Dictionary<Type, string>();
-            typeInfo.Add(typeof(FrameComp), "csharp_frame");
-            typeInfo.Add(typeof(ServiceComp), "csharp_service");
-            typeInfo.Add(typeof(WidgetComp), "csharp_widget");
-            App app = new App(typeInfo);
-            app.Run(args);
-        }
-    }
-}
 ```
 
 <a name="frame_component_monitoring"></a>
@@ -370,12 +335,12 @@ To add and manage frame components, you must add a frame component and register 
     public class FrameComp : FrameComponent
     {
         internal static readonly string LogTag = "CompBasedCsharp";
-        EFLWindowInfo win_;
+        MyWindowInfo win_;
 
         public override IWindowInfo CreateWindowInfo()
         {
             Window window = new Window("base-frame");
-            win_ = new EFLWindowInfo(window);
+            win_ = new MyWindowInfo(window);
             return win_;
         }
         public override bool OnCreate()
@@ -406,28 +371,6 @@ To add and manage frame components, you must add a frame component and register 
         {
             Log.Debug(LogTag, "OnStop Frame");
             base.OnStop();
-        }
-    }
-
-    namespace CompBasedCsharp
-    {
-        internal class App : EFLComponentBasedApplication
-        {
-            internal static readonly string LogTag = "CompBasedCsharp";
-            App(IDictionary<Type, string> typeInfo) : base(typeInfo)
-            {
-            }
-
-            static void Main(string[] args)
-            {
-                Elementary.Initialize();
-                Elementary.ThemeOverlay();
-                Log.Error(LogTag, "start");
-                IDictionary<Type, string> typeInfo = new Dictionary<Type, string>();
-                typeInfo.Add(typeof(FrameComp), "base-frame");
-                App app = new App(typeInfo);
-                app.Run(args);
-            }
         }
     }
     ```
@@ -469,28 +412,6 @@ To add and manage service component, you must add a service component and regist
         {
             Log.Debug(LogTag, "OnDestroy Service");
             base.OnDestroy();
-        }
-    }
-
-    namespace CompBasedCsharp
-    {
-        internal class App : EFLComponentBasedApplication
-        {
-            internal static readonly string LogTag = "CompBasedCsharp";
-            App(IDictionary<Type, string> typeInfo) : base(typeInfo)
-            {
-            }
-
-            static void Main(string[] args)
-            {
-                Elementary.Initialize();
-                Elementary.ThemeOverlay();
-                Log.Error(LogTag, "start");
-                IDictionary<Type, string> typeInfo = new Dictionary<Type, string>();
-                typeInfo.Add(typeof(ServiceComp), "base-service");
-                App app = new App(typeInfo);
-                app.Run(args);
-            }
         }
     }
     ```
@@ -560,28 +481,6 @@ To add and manage widget components, you must add a widget component and registe
         {
             Log.Debug(LogTag, "OnStop Widget");
             base.OnStop();
-        }
-    }
-
-    namespace CompBasedCsharp
-    {
-        internal class App : EFLComponentBasedApplication
-        {
-            internal static readonly string LogTag = "CompBasedCsharp";
-            App(IDictionary<Type, string> typeInfo) : base(typeInfo)
-            {
-            }
-
-            static void Main(string[] args)
-            {
-                Elementary.Initialize();
-                Elementary.ThemeOverlay();
-                Log.Error(LogTag, "start");
-                IDictionary<Type, string> typeInfo = new Dictionary<Type, string>();
-                typeInfo.Add(typeof(WidgetComp), "base-widget");
-                App app = new App(typeInfo);
-                app.Run(args);
-            }
         }
     }
     ```
