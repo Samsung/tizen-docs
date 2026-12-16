@@ -23,7 +23,6 @@ The UI application is the most common Tizen .NET application model, described be
   - [Tizen.NUI.NUIApplication](/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.NUIApplication.html) class
   - [Tizen.Applications.CoreUIApplication](/application/dotnet/api/TizenFX/latest/api/Tizen.Applications.CoreUIApplication.html) class
   - [Tizen.NUI.NUIWidgetApplication](/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.NUIWidgetApplication.html) class
-  - [Tizen.Applications.WidgetApplication](/application/dotnet/api/TizenFX/latest/api/Tizen.Applications.WidgetApplication.html) class
   - [Tizen.NUI.NUIWatchApplication](/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.NUIWatchApplication.html) class
   - [Tizen.Applications.WatchApplication](/application/dotnet/api/TizenFX/latest/api/Tizen.Applications.WatchApplication.html) class
   - [Tizen.Applications.ComponentBased.Common.ComponentBasedApplication](/application/dotnet/api/TizenFX/latest/api/Tizen.Applications.ComponentBased.Common.ComponentBasedApplication.html) class
