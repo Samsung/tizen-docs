@@ -20,7 +20,7 @@ The main features of the widget application includes the following:
 
 - Creating widget applications
 
-  You can [create a widget application](#create-widget) that usually has a single process for maintaining the main loop. Within the process, the framework can [create multiple widget instances](#widget-instances) that can share the same resources. The widget application can also share data with other applications. The widget application can also [share data](#share) with other applications. Multiple instances of the same widget app could be used to create different UI for different size of the widget instance.
+  You can [create a widget application](#create-widget) that usually has a single process for maintaining the main loop. Within the process, the framework can [create multiple widget instances](#widget-instances) that can share the same resources. The widget application can also [share data](#share) with other applications. Multiple instances of the same widget app could be used to create different UI for different size of the widget instance.
 
 - Managing multiple widget instances
 
@@ -197,6 +197,7 @@ To enable your application to use the widget functionality, you have to modify a
     }
     ```
 
+<a name="share"></a>
 ## Data sharing between the widget application and other applications
 
 You can share data between widget applications and UI (or service) applications. However, you must understand that this kind of data sharing is dependent on the file system. The reason is that the system (home screen) controls the widget application life cycle, while the UI application life cycle is mostly explicitly controlled by the user.
