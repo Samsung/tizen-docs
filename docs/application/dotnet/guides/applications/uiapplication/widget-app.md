@@ -34,49 +34,21 @@ The main features of the widget application includes the following:
 
   The widget application can create a user interface that appears on the home screen or other widget viewer applications. The UI of the widget application limits scroll actions to provide a better user experience. It is recommended that you design the UI layout within the given screen size.
 
-<div id="NoteSection">
-    <div class="sampletab " id="note_tab">
-        <button id="note-nui"  class="tablinks" onclick="openTabSection(event, 'note-nui-content', 'NoteSection') ">NUI Widget</button>
-        <button id="note-base" class="tablinks" onclick="openTabSection(event, 'note-base-content', 'NoteSection') ">Widget</button>
-    </div>
-    <div id="note-nui-content" class="tabcontent">
-        <table>
-            <tbody>
-                <tr>
-                    <blockquote class="note">
-                        <p><strong>Note</strong></p>
-                        <p>To draw the layout, you have to use the <a href="/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.Window.html"><code>Window</code></a> instance received from the <code>OnCreate</code> callback. If you create additional windows, the stack of widget application windows gets corrupted. This is because the platform handles the widget application window in a particular way.</p>
-                    </blockquote>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
+<blockquote class="note">
+<p><strong>Note</strong></p>
+<p>To draw the layout, you have to use the <a href="/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.Window.html"><code>Window</code></a> instance received from the <code>OnCreate</code> callback. If you create additional windows, the stack of widget application windows gets corrupted. This is because the platform handles the widget application window in a particular way.</p>
+</blockquote>
 
 <a name="widget-instances"></a>
 ## Widget instances
 
-<div id="ViewerSection">
-    <div class="sampletab " id="note_tab">
-        <button id="viewer-nui"  class="tablinks" onclick="openTabSection(event, 'viewer-nui-content', 'ViewerSection') ">NUI Widget</button>
-        <button id="viewer-base" class="tablinks" onclick="openTabSection(event, 'viewer-base-content', 'ViewerSection') ">Widget</button>
-    </div>
-    <div id="viewer-nui-content" class="tabcontent">
-        <table>
-            <tbody>
-                <tr>
-                    <p><a href="/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.NUIWidgetApplication.html"><code>NUIWidgetApplication</code></a> makes diverse class instances whenever <a href="/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.WidgetView.html"><code>WidgetView</code></a> requests for a widget instance.</p>
-                    <p>The widget instance has its own life cycle similar to that of the widget application. However, the widget instance is an object created by the widget viewer application. Many widget instances can be running on a widget application process.</p>
-                    <blockquote class="alert alert-note"><span class="alert-title"><span class="alert-title--icon"></span><span class="alert-title--text">Note</span></span>
-                        <p> The case to use many widget instances in one widget application is known as multi-instance. In some devices, the multi-instance may not be supported. If a device does not support multi-instance, an error message is displayed.</p>
-                    </blockquote>
-                    <p><a href="/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.WidgetView.html"><code>WidgetView</code></a> shows the contents drawn by <a href="/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.Widget.html"><code>Widget</code></a> on the screen.</p>
-                    <p>To summarize, you create a NUI WidgetApplication, create a NUI WidgetView, and use Widget to view layout on the screen.</p>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
+<p><a href="/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.NUIWidgetApplication.html"><code>NUIWidgetApplication</code></a> makes diverse class instances whenever <a href="/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.WidgetView.html"><code>WidgetView</code></a> requests for a widget instance.</p>
+<p>The widget instance has its own life cycle similar to that of the widget application. However, the widget instance is an object created by the widget viewer application. Many widget instances can be running on a widget application process.</p>
+<blockquote class="alert alert-note"><span class="alert-title"><span class="alert-title--icon"></span><span class="alert-title--text">Note</span></span>
+<p> The case to use many widget instances in one widget application is known as multi-instance. In some devices, the multi-instance may not be supported. If a device does not support multi-instance, an error message is displayed.</p>
+</blockquote>
+<p><a href="/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.WidgetView.html"><code>WidgetView</code></a> shows the contents drawn by <a href="/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.Widget.html"><code>Widget</code></a> on the screen.</p>
+<p>To summarize, you create a NUI WidgetApplication, create a NUI WidgetView, and use Widget to view layout on the screen.</p>
 
 **Figure: Widget instances**
 
@@ -96,17 +68,6 @@ The following figure illustrates the widget instance states during the instance 
 **Figure: Widget instance life cycle**
 
 ![Widget instance life cycle](./media/csharp_widgetapplication.png)
-
-<div id="ClassSection">
-    <div class="sampletab " id="note_tab">
-        <button id="class-nui"  class="tablinks" onclick="openTabSection(event, 'class-nui-content', 'ClassSection') ">NUI Widget</button>
-        <button id="class-base" class="tablinks" onclick="openTabSection(event, 'class-base-content', 'ClassSection') ">Widget</button>
-    </div>
-    <div id="class-nui-content" class="tabcontent">
-        <table>
-            <tbody>
-                <tr>
-<span style="display:block">
 
 The following table lists the callbacks you can use as the instance state changes.
 
@@ -132,25 +93,6 @@ class MyWidget : Tizen.NUI.Widget
     public override void OnResize(Window window) {}
     public override void OnUpdate(string contentInfo, int isForce) {}
 }
-```
-</span>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    <div id="class-base-content" class="tabcontent">
-        <table>
-            <tbody>
-                <tr>
-<span style="display:block">
-
-
-</span>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
 
 ## Prerequisites
 
@@ -164,17 +106,6 @@ To enable your application to use the widget functionality, you have to modify a
 ```
 <a name="create-widget"></a>
 ## Create a widget application
-
-<div id="CodeSection">
-    <div class="sampletab " id="code_tab">
-        <button id="code-nui"  class="tablinks" onclick="openTabSection(event, 'code-nui-content', 'CodeSection') ">NUI Widget</button>
-        <button id="code-base" class="tablinks" onclick="openTabSection(event, 'code-base-content', 'CodeSection') ">Widget</button>
-    </div>
-    <div id="code-nui-content" class="tabcontent">
-        <table>
-            <tbody>
-                <tr>
-<span style="display:block">
 
 1. To use the methods and properties of [Tizen.NUI](/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.html) namespace, include it in your application:
 
@@ -265,17 +196,6 @@ To enable your application to use the widget functionality, you have to modify a
         rootView.Add(sampleLabel);
     }
     ```
-
-</span>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    <div id="code-base-content" class="tabcontent">
-        <table>
-            <tbody>
-                <tr>
-<span style="display:block">
 
 ## Data sharing between the widget application and other applications
 
