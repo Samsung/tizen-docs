@@ -77,6 +77,7 @@
 ##### [Web Unit Test](/sdk-tools/vstools/getting-started/web-app-unit-test.md)
 
 #### Report Issues
+
 ##### [Issue Reporter](/sdk-tools/vstools/tools/issue-reporter-vs-tools.md)
 
 #### Advanced
@@ -128,3 +129,5 @@
 ### [Tizen Agent Skills 요약 (한국어)](/sdk-tools/tizen-agent-skills/tizen-agent-skills-summary-ko.md)
 
 ## [Tool Index](/sdk-tools/sdktool-index.md)
+
+## [Tizen extensions Q&A](/sdk-tools/tizen-extension-faq.md)
