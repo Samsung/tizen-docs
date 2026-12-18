@@ -50,6 +50,7 @@
 ##### [Web Unit Test](/sdk-tools/vstools/getting-started/web-app-unit-test.md)
 
 #### Report Issues
+
 ##### [Issue Reporter](/sdk-tools/vstools/tools/issue-reporter-vs-tools.md)
 
 #### Advanced
@@ -83,3 +84,5 @@
 <!-- docscheck:referenced-sdk:end -->
 
 ## [Tool Index](/sdk-tools/sdktool-index.md)
+
+## [Tizen extensions Q&A](/sdk-tools/tizen-extension-faq.md)

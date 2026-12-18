@@ -124,3 +124,5 @@
 <!-- docscheck:referenced-sdk:end -->
 
 ## [Tool Index](/sdk-tools/sdktool-index.md)
+
+## [Tizen extensions Q&A](/sdk-tools/tizen-extension-faq.md)
