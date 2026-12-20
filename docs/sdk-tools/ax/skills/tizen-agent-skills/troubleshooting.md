@@ -194,6 +194,14 @@ node bin/tizen-sdk.js --doctor
 
 **How to resolve:** Update the plugin and ask to "Show me the app templates". Listing the templates repairs template copies that are still identical to the shipped template. Then create the project again, or set the `api-version` attribute of the `<manifest>` element in your existing project to `11.0`. From version 1.5.0 the Basic UI template is no longer listed; create it by name, for example "Create a native project from the BasicUI template".
 
+## A DALi app for Tizen 11.0 does not build as a Native app
+
+**When you see this:** A Native build of a DALi app for Tizen 11.0 fails because `dali_application.h` is not found or `Dali::Application::New` is an undefined symbol.
+
+**What it means:** A DALi app for Tizen 11.0 does not build with the Native app flow; it has to be built as a Platform project with GBS. From version 1.14.0 of the plugin, the build result says so.
+
+**How to resolve:** Build the app as a Platform project with GBS. Ask the assistant to create the `dali-demo` Platform project, then build it; on a Mac, the build runs in the `tizen-gbs-env` container. To develop the app in a desktop window first, use `tizen-dali-desktop`.
+
 ## Gemini CLI warns "Skill conflict detected" for every skill
 
 **When you see this:** When Gemini CLI starts, it prints `Skill conflict detected: "tizen-..." from "~/.agents/skills/..." is overriding the same skill from "~/.gemini/skills/..."` for each Tizen skill.
@@ -230,9 +238,9 @@ node bin/tizen-sdk.js --doctor
 
 **When you see this:** A Platform (GBS) build returns an envelope with the category `gbs_not_found` and the error code `TIZEN_SDK_BUILD_E002`.
 
-**What it means:** Neither a tizen-cli GBS plugin nor `gbs` is on `PATH`.
+**What it means:** Neither a tizen-cli GBS plugin nor `gbs` is on `PATH`. On a Mac, it also means the GBS container of `tizen-gbs-env` is not set up yet.
 
-**How to resolve:** Ask the assistant to run the envelope's `suggested_fix.command`, which adds the Tizen tools apt repository and installs `gbs`. Then build again.
+**How to resolve:** Ask the assistant to run the envelope's `suggested_fix.command`. On Linux it adds the Tizen tools apt repository and installs `gbs`. On a Mac it runs `tizen-gbs-env setup`, which installs Colima and the Docker CLI with Homebrew and builds the GBS image; the assistant asks you first. Then build again.
 
 ## An installer stops with declare: -A: invalid option on macOS
 
@@ -321,6 +329,22 @@ Do not delete the lock file while its holder runs. Two collectors on the same di
 - The emulator was created from the base image of another SDK installation.
 
 **How to resolve:** For a missing skin or a missing `emulator-v2` program, run the command in `suggested_fix`, which sets the skin or launches with `--emulator-path` pointing at the installed `emulator` program. For an emulator from another SDK installation, recreate it on the same platform and screen size, or install that platform first. Recreating an emulator deletes its data, so the assistant asks you before it does that.
+
+## The emulator does not start with DISPLAY is not set
+
+**When you see this:** On Linux, launching an emulator from an assistant fails with `DISPLAY is not set`, although the emulator starts from your own terminal.
+
+**What it means:** The assistant runs in a background service, such as an MCP server, that did not inherit the `DISPLAY` variable of your desktop session.
+
+**How to resolve:** From version 1.14.0 of the plugin, the result names an X server that is listening in `/tmp/.X11-unix`, and `suggested_fix` relaunches the emulator with `DISPLAY=:N`. Ask the assistant to run it. If the X server refuses the connection, run `xhost +local:` in your desktop session first.
+
+## An emulator screenshot is black
+
+**When you see this:** `tizen-screenshot` saves a PNG file that is solid black while the emulator shows the app.
+
+**What it means:** With GPU acceleration, the emulator draws its display with GL, and the on-device capture and the window's own buffer can come back black.
+
+**How to resolve:** Update the plugin to version 1.14.0 or later. It then captures the emulator window from the host on Linux and macOS. On macOS this needs the Screen Recording permission for the terminal or editor that runs the assistant; grant it in **System Settings > Privacy & Security > Screen Recording**, and the result says so when it is missing.
 
 ## The emulator disappears after a reboot
 

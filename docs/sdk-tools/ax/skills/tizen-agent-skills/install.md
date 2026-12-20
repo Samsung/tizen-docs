@@ -72,7 +72,7 @@ Without options, it installs the plugin for all four hosts. The script accepts t
 | Option | PowerShell | Meaning |
 |--------|------------|---------|
 | `--harness <name>` | `-Harness <name>` | Installs for one host only: `claude`, `cline`, `codex`, or `gemini`. |
-| `--ref <branch or tag>` | `-Ref <branch or tag>` | Downloads a branch or a release tag, for example `tizen-agent-skills-v1.10.0`, instead of `main`. |
+| `--ref <branch or tag>` | `-Ref <branch or tag>` | Downloads a branch or a release tag, for example `tizen-agent-skills-v1.11.0`, instead of `main`. |
 | `--keep` | `-Keep` | Keeps the download after a successful setup. |
 | `--skip-validation`, `--no-restart` | `-SkipValidation`, `-NoRestart` | Passed on to the setup script. |
 
@@ -213,6 +213,21 @@ The extension also bundles the standalone `tizen-sdk` CLI and runs it with the N
 | **Tizen AI: Run SDK Command...** | Runs any `tizen-sdk` command and offers each of its options. |
 
 These commands run only in a trusted workspace. Each one shows a progress notification with a **Cancel** button and writes its log to the **Tizen AI: SDK** output channel. When an install leaves a step that needs administrator rights, the result offers **Open in Terminal**, or **Copy Admin Command** on Windows. For what each command asks and returns, see the [Command Palette guide](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/vscode/docs/command-palette-guide.md) ([Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/vscode/docs/command-palette-guide.ko.md)) on GitHub.
+
+The **DALi Desktop** commands run the `dali-desktop` command of the same CLI, so you can build DALi3 and develop DALi C++ apps in a desktop window without an AI assistant:
+
+| Command | Description |
+|---------|-------------|
+| **Tizen AI: DALi Desktop: Check Environment** | Reports the host tools, the workspace, and the DALi build, with the branch or tag and commit of each DALi repository. |
+| **Tizen AI: DALi Desktop: Set Up** | Installs the host dependencies and builds the DALi3 libraries. |
+| **Tizen AI: DALi Desktop: Create App** | Creates an app from the `basic` template, or from `counter` with a unit test, and offers to open it. |
+| **Tizen AI: DALi Desktop: Run App** | Builds the app and starts it in a desktop window. |
+| **Tizen AI: DALi Desktop: Run Tests** | Runs the app's CTest unit tests. |
+| **Tizen AI: DALi Desktop: Run UI Tests** | Runs the app's `uitests/*.txt` scripts in the app window. |
+| **Tizen AI: DALi Desktop: Package as RPM** | Builds the app as a Tizen RPM with GBS for the architecture you pick. |
+| **Tizen AI: DALi Desktop: Debug App** | Writes the missing `.vscode/launch.json` and `tasks.json`, installs CodeLLDB when it is missing, and starts debugging. |
+
+For the whole flow, see the [DALi desktop development guide](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-guide.en.md) ([Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-guide.md)) on GitHub.
 
 And these settings:
 

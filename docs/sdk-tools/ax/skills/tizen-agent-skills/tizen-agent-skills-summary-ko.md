@@ -4,7 +4,7 @@
 Tizen Agent Skills는 AI 에이전트를 위한 전문 기능 모음으로, Tizen 개발 환경에서 다양한 작업을 자동화하고 지원합니다.
 
 > [!NOTE]
-> `tizen-sdk-skills`를 처음 사용한다면 한 페이지 빠른 가이드부터 읽어 보세요. [한국어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/quick-guide.ko.md) 및 [영어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/quick-guide.md)로 제공되며, 플러그인 기능, 전체 개발 흐름, 호스트별 설정, 자주 발생하는 문제를 정리했습니다.
+> `tizen-sdk-skills`를 처음 사용한다면 한 페이지 요약인 플러그인 README부터 읽어 보세요. [한국어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.ko.md) 및 [영어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.md)로 제공되며, 플러그인 기능, 전체 개발 흐름, 호스트별 설정, 자주 발생하는 문제를 정리했습니다. 전체 문서는 [README_FULL.ko.md](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README_FULL.ko.md)에 있습니다.
 
 ---
 
@@ -109,6 +109,34 @@ Tizen Agent Skills는 AI 에이전트를 위한 전문 기능 모음으로, Tize
 
 4. **배포 자동화**
    - CLI를 통한 스크립트 기반 빌드 및 설치
+
+---
+
+## v1.11.0 변경 사항 (2026-12-20)
+
+tizen-agent-skills v1.11.0은 `tizen-sdk-skills` 1.14.0과 `tizen-action-skills` 1.0.0을 포함하는 열다섯 번째 통합 릴리스입니다. 스킬 두 개가 추가되었습니다. `tizen-dali-desktop`은 DALi3 라이브러리를 내 컴퓨터에서 빌드하고, DALi C++ 앱을 데스크톱 창에서 만들고, 테스트하고, 실행하고, 디버깅하고, RPM으로 패키징합니다. `tizen-gbs-env`는 Mac에서 Platform 프로젝트를 RPM으로 빌드할 수 있도록 GBS를 컨테이너에 구성합니다. Tizen AI Extension 명령 팔레트에 DALi Desktop 명령이 추가되었고, 제한 시간을 넘긴 빌드가 더 이상 컴파일러를 남기지 않습니다.
+
+### tizen-sdk-skills 플러그인
+- 플러그인 버전 1.13.0 → 1.14.0으로 상향
+- Tizen AI Extension(vsix) 1.14.0 및 독립 실행형 CLI 번들 `tizen-sdk-v1.14.0.zip` 동반 릴리스
+- 스킬 36개, 에이전트 30개, 독립 실행형 CLI 명령 38개(새 명령 `dali-desktop`). `tizen-gbs-env`에는 별도 명령이 없음
+- 플러그인 README가 한 페이지 요약(기존 빠른 가이드)으로 바뀌고 전체 문서는 `README_FULL.md`로 이동. `quick-guide.md` 파일은 없어짐
+
+### 추가
+- **DALi 데스크톱 개발(`tizen-dali-desktop`)**: macOS, Ubuntu, Windows에서 DALi3 라이브러리(`dali-core`, `dali-adaptor`, `dali-ui`)를 빌드하고, 에뮬레이터나 패키징, 서명 없이 DALi C++ 앱을 데스크톱 창에서 만들고, 빌드하고, 실행. 앱의 단위 테스트(CTest)와 UI 테스트(실제 창에서 자동화 ID로 뷰를 클릭하고 텍스트를 확인)도 실행. lldb로 중단점이나 크래시까지 실행해 디버깅하고, 설치된 헤더에서 DALi3 클래스와 멤버를 찾아 줌. 앱은 기본적으로 `~/dali-apps`에 만들어지고 창은 1280×720으로 열림
+- **DALi 데스크톱 앱을 Tizen RPM으로 패키징**: `package` 동작이 앱의 RPM spec을 만들고 Linux, 또는 Mac에서는 `tizen-gbs-env`를 통해 GBS로 Tizen RPM을 빌드. 바이너리에 UI 테스트 훅이 남아 있으면 빌드가 실패
+- **macOS에서 GBS(`tizen-gbs-env`)**: Colima, Docker CLI, `tizen-gbs` 가상 머신, `gbs`가 들어 있는 x86_64 Ubuntu 24.04 이미지를 구성. `gbs`가 없는 Mac에서 `tizen-build-project`가 이 컨테이너에서 Platform 프로젝트를 빌드하고 RPM을 Mac으로 복사. 꺼져 있던 가상 머신을 빌드가 켰다면 빌드가 끝난 뒤 다시 끔
+- **Visual Studio Code의 DALi Desktop 명령**: **Check Environment**, **Set Up**, **Create App**, **Run App**, **Run Tests**, **Run UI Tests**, **Package as RPM**, **Debug App**. **Debug App**은 앱의 `.vscode/launch.json`과 `tasks.json`을 만들고, CodeLLDB가 없으면 설치한 뒤 디버깅을 시작
+
+### 변경
+- **대상을 말하지 않은 DALi 앱 요청은 먼저 질문**: 어디에서 실행할지 말하지 않고 DALi 앱을 요청하면, 데스크톱 창(`tizen-dali-desktop`)인지 에뮬레이터나 디바이스(GBS로 빌드하는 Platform 프로젝트)인지 먼저 물어봄
+
+### 수정 사항
+- **제한 시간을 넘긴 빌드가 컴파일러를 남기지 않음**: Linux와 macOS에서 제한 시간에 걸린 빌드는 빌드 스크립트와 그 아래의 모든 프로세스를 종료하고, 오류 메시지가 몇 분 만에 시간 초과로 중단되었는지 알려 줌
+- **GL로 그리는 에뮬레이터의 스크린샷이 검게 나오지 않음**: `tizen-screenshot`이 Linux와 macOS에서 호스트 쪽에서 에뮬레이터 창을 캡처. macOS에서는 화면 기록 권한이 필요
+- **Tizen 11.0 DALi 앱은 GBS로 안내**: Native 빌드에서 `dali_application.h`를 찾지 못하거나 `Dali::Application::New`를 해석하지 못하면 GBS로 빌드하는 Platform 프로젝트로 만들어야 한다고 알려 줌. `dali-demo` Platform 템플릿이 Tizen 11.0에서 검은 창으로 시작하지 않음
+- **`DISPLAY is not set`일 때 사용할 X 서버 안내**: Linux에서 백그라운드 서비스에 `DISPLAY`가 없어 에뮬레이터 실행이 실패하면, 대기 중인 X 서버를 알려 주고 제안된 수정 명령이 그 서버로 다시 실행
+- **거의 들리지 않는 재생 진단**: `tizen-dlog-analyzer`가 출력 볼륨이 9% 이하일 때 이를 알려 주어, 재생은 되지만 거의 들리지 않는 경우를 놓치지 않음
 
 ---
 
@@ -292,7 +320,7 @@ tizen-agent-skills v1.3.1은 `tizen-sdk-skills` 1.6.1과 `tizen-action-skills` 1
 - Tizen AI Extension(vsix) 1.6.1 및 독립 실행형 CLI 번들 `tizen-sdk-v1.6.1.zip` 동반 릴리스
 
 ### 추가
-- 한 페이지 빠른 가이드([한국어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/quick-guide.ko.md), [영어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/quick-guide.md)) 추가. 플러그인 기능, 36개 명령을 포함한 개발 흐름, 호스트별 설정, 자주 발생하는 문제, 주요 위치를 요약해 새 사용자가 전체 README를 먼저 읽지 않아도 됨
+- 한 페이지 빠른 가이드([한국어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.ko.md), [영어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.md); 1.14.0부터 플러그인 README) 추가. 플러그인 기능, 36개 명령을 포함한 개발 흐름, 호스트별 설정, 자주 발생하는 문제, 주요 위치를 요약해 새 사용자가 전체 README를 먼저 읽지 않아도 됨
 
 ### 변경
 - 번들된 Linux, Windows, macOS용 DLog Analyzer 바이너리를 0.2.9a0으로 갱신. 모든 모드에서 `exception-detect --category` 값을 검증하고, `tls-trust` 프로브가 해시 이름 인증서와 번들 파일을 포함한 Tizen 신뢰 저장소를 찾음

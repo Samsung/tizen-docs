@@ -4,7 +4,7 @@ Tizen Agent Skills (`tizen-agent-skills`) is Samsung's open-source collection of
 
 The collection works with Claude Code, Cline, Codex CLI, Gemini CLI, and Visual Studio Code. The `tizen-sdk-skills` plugin also ships as a standalone `tizen-sdk` command-line tool that runs the same automation without any AI assistant, which makes it useful in shell scripts and CI pipelines.
 
-Tizen Agent Skills is developed by Samsung and published under the Apache License 2.0 in the [tizen-agent-skills](https://github.com/Samsung/tizen-agent-skills) repository on GitHub. This section describes version 1.10.0, the fourteenth release of the collection as a whole. Each plugin in the repository is versioned independently and has its own README and changelog.
+Tizen Agent Skills is developed by Samsung and published under the Apache License 2.0 in the [tizen-agent-skills](https://github.com/Samsung/tizen-agent-skills) repository on GitHub. This section describes version 1.11.0, the fifteenth release of the collection as a whole. Each plugin in the repository is versioned independently and has its own README and changelog.
 
 ## Plugins in this collection
 
@@ -12,23 +12,24 @@ The `tizen-agent-skills` repository contains one directory per plugin. Each plug
 
 | Plugin | What it does | Hosts |
 |--------|--------------|-------|
-| [`tizen-sdk-skills`](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.md) | Automates the Tizen SDK end to end: SDK install, project creation and build, emulator and device management, app installation, remote debugging (GDB / netcoredbg / CDP), certificates, dlog analysis, and Playwright testing. 34 skills, 28 agents, a standalone `tizen-sdk` CLI, and the Tizen AI Extension for VS Code. | Claude Code, Cline, Codex CLI, VS Code, standalone CLI |
+| [`tizen-sdk-skills`](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.md) | Automates the Tizen SDK end to end: SDK install, project creation and build, emulator and device management, app installation, remote debugging (GDB / netcoredbg / CDP), certificates, dlog analysis, Playwright testing, and DALi app development in a desktop window. 36 skills, 30 agents, a standalone `tizen-sdk` CLI, and the Tizen AI Extension for VS Code. | Claude Code, Cline, Codex CLI, VS Code, standalone CLI |
 | [`tizen-action-skills`](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-action-skills/README.md) | Builds Tizen Action Framework providers: picks a default Action category or authors custom `.action`/`.entity` schemas, generates `actionc`/TIDL stubs for C#, C++, JavaScript or Flutter-Tizen/Dart, registers provider metadata, and verifies with `action-tool`. 1 skill. | Claude Code |
 
 The rest of this section focuses on the `tizen-sdk-skills` plugin, which covers the application development lifecycle. For the `tizen-action-skills` plugin, see its [README on GitHub](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-action-skills/README.md).
 
 > [!NOTE]
-> New to `tizen-sdk-skills`? Start with the one-page quick guide, available in [English](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/quick-guide.md) and [Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/quick-guide.ko.md). It covers what the plugin does, the full development flow, setup per host, and common problems.
+> New to `tizen-sdk-skills`? Start with the plugin README, a one-page summary available in [English](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.md) and [Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.ko.md). It covers what the plugin does, the full development flow, setup per host, and common problems. The full documentation is in [README_FULL.md](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README_FULL.md).
 
 > [!NOTE]
 > You do not need to install the Tizen SDK before you start. The `tizen-sdk-install` skill downloads and installs it for you. See [Installing Tizen Agent Skills](install.md).
 
 ## What you can do with it
 
-The `tizen-sdk-skills` plugin covers the whole application development lifecycle with 34 skills:
+The `tizen-sdk-skills` plugin covers the whole application development lifecycle with 36 skills:
 
 - **Set up the environment**: check Node.js and free disk space, install the Tizen SDK from the public CDN or from your own package repository, install platform, emulator, mobile, and TV SDK packages, add custom rootstraps, update packages, and set up the .NET workload.
-- **Create and build projects**: scaffold Native, .NET, Web, RPK resource, TV, and Platform projects from the templates in your installed SDK, import an existing `.wgt` archive as a project, and build `.tpk`, `.wgt`, `.rpk`, or `.rpm` packages.
+- **Create and build projects**: scaffold Native, .NET, Web, RPK resource, TV, and Platform projects from the templates in your installed SDK, import an existing `.wgt` archive as a project, and build `.tpk`, `.wgt`, `.rpk`, or `.rpm` packages. On a Mac, Platform projects build with GBS in a container that the plugin sets up for you.
+- **Develop DALi apps on the desktop**: build the DALi3 libraries on macOS, Ubuntu, or Windows, then create, build, run, and debug DALi C++ apps in a desktop window without an emulator, run their unit tests and UI tests, look up DALi3 APIs, and package an app as a Tizen RPM.
 - **Manage emulators and devices**: create emulator images with the screen size you want, launch and stop them, find connected devices, connect a TV over the network instead of USB, take screenshots, and control a running emulator through the Emulator Control Panel, for example its battery level.
 - **Install and run apps**: install a package on the emulator or device and launch it, push and pull files, and run everyday `sdb` actions such as port forwarding or rebooting.
 - **Debug and analyze**: set up remote debugging with GDB for Native apps, netcoredbg for .NET apps, and Remote Web Inspector or Chrome DevTools Protocol (CDP) for Web apps. Collect device logs (dlog) and kernel logs and get an automatic crash and exception analysis. Report a symptom such as high CPU usage or a video that does not play, and the analyzer runs evidence probes, collects logs while you reproduce the problem, and reports the likely root cause. Profile a Native app on a device for memory errors and leaks with AddressSanitizer (ASan) or LeakSanitizer (LSan).
@@ -49,8 +50,8 @@ You can use Tizen Agent Skills from any of the following environments. The same 
 | Cline | Skills, guard hooks, and an always-on rules file | Long-running installs run as a detached process. The assistant checks the status a few times, then hands control back to you. Ask for the install progress to continue. Hooks are not active on Windows; the rules file covers that case. On Windows, each skill carries a separate runner lookup for the cmd.exe and PowerShell terminals. |
 | Codex CLI | Skills, agents in TOML format, hooks, and a guard section in `AGENTS.md` | Hooks must be trusted once with the `/hooks` command after installation. |
 | Gemini CLI | Skills, agents, a BeforeTool hook adapter, and a guard section in `GEMINI.md` | |
-| Visual Studio Code | The Tizen AI Extension installs and synchronizes the plugin for Claude Code, Cline, and Codex CLI from inside the editor, and runs the bundled `tizen-sdk` CLI from the Command Palette | No scripts to run. Uninstalling the extension removes everything it installed. The SDK commands, such as Install SDK, Create Project, Build Project, and Launch Emulator, work without an AI assistant. |
-| Standalone `tizen-sdk` CLI | A single executable bundle of all 37 commands | No AI assistant needed. Prints machine-readable JSON, so it fits shell scripts and CI. |
+| Visual Studio Code | The Tizen AI Extension installs and synchronizes the plugin for Claude Code, Cline, and Codex CLI from inside the editor, and runs the bundled `tizen-sdk` CLI from the Command Palette | No scripts to run. Uninstalling the extension removes everything it installed. The SDK commands, such as Install SDK, Create Project, Build Project, and Launch Emulator, and the DALi Desktop commands work without an AI assistant. |
+| Standalone `tizen-sdk` CLI | A single executable bundle of all 38 commands | No AI assistant needed. Prints machine-readable JSON, so it fits shell scripts and CI. |
 
 Windows, Linux, and macOS are supported. The log analyzer binary used by `tizen-dlog-analyzer` ships for Linux, Windows, and macOS (Intel and Apple Silicon). The Tizen emulator can also run inside Windows Subsystem for Linux (WSL2) with some extra configuration, which is described in the project repository.
 
@@ -137,6 +138,32 @@ Each request is routed to a skill such as `tizen-sdk-install`, `tizen-create-pro
 ## Release history
 
 This section documents what changed in each release of the `tizen-agent-skills` collection. Each plugin in the repository is versioned independently; for the full plugin changelogs, see [tizen-sdk-skills](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/CHANGELOG.md) and [tizen-action-skills](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-action-skills/CHANGELOG.md) on GitHub.
+
+### v1.11.0 (2026-12-20)
+
+The fifteenth unified release. It ships `tizen-sdk-skills` 1.14.0 and `tizen-action-skills` 1.0.0. It adds two skills. `tizen-dali-desktop` builds the DALi3 libraries on your own machine and lets you create, test, run, debug, and package DALi C++ apps in a desktop window. `tizen-gbs-env` sets up GBS in a container so that Platform projects build to RPMs on a Mac. The Tizen AI Extension adds DALi Desktop commands to the Command Palette, and a build that hits its time limit no longer leaves compilers running.
+
+#### tizen-sdk-skills plugin
+- Plugin version bumped from 1.13.0 to 1.14.0.
+- Tizen AI Extension (vsix) 1.14.0 and the standalone CLI bundle `tizen-sdk-v1.14.0.zip` released alongside.
+- The skill count is now 36 and the agent count 30. The standalone CLI has 38 commands; the new one is `dali-desktop`. `tizen-gbs-env` has no command of its own.
+- The plugin README is now a one-page summary, formerly the quick guide, and the full documentation moved to `README_FULL.md`. The `quick-guide.md` files no longer exist.
+
+#### Added
+- **DALi desktop development (`tizen-dali-desktop`).** Builds the DALi3 libraries (`dali-core`, `dali-adaptor`, and `dali-ui`) on macOS, Ubuntu, or Windows and creates, builds, and runs DALi C++ apps in a desktop window, with no emulator, package, or signing. It also runs an app's unit tests (CTest) and its UI tests, which click views by automation ID and check their text in the real window. It debugs an app under lldb to a breakpoint or a crash, and it looks up DALi3 classes and members in the installed headers. Apps are created in `~/dali-apps` by default, and the window opens at 1280×720. See [DALi desktop development](skills-reference.md#dali-desktop-development).
+- **Tizen RPMs from DALi desktop apps.** The `package` action writes an RPM spec for the app and builds a Tizen RPM with GBS, on Linux or on a Mac through `tizen-gbs-env`. The build fails if the binary still carries the UI test hook.
+- **GBS on macOS (`tizen-gbs-env`).** Sets up Colima, the Docker CLI, a `tizen-gbs` virtual machine, and an x86_64 Ubuntu 24.04 image with `gbs`. On a Mac without `gbs`, `tizen-build-project` then builds Platform projects in that container and copies the RPMs back to the Mac. A build that starts the stopped virtual machine stops it again when it ends.
+- **DALi Desktop commands in Visual Studio Code.** **Check Environment**, **Set Up**, **Create App**, **Run App**, **Run Tests**, **Run UI Tests**, **Package as RPM**, and **Debug App**. **Debug App** writes the app's `.vscode/launch.json` and `tasks.json`, installs CodeLLDB when it is missing, and starts debugging. See [Visual Studio Code](install.md#visual-studio-code).
+
+#### Changed
+- **A DALi app request without a target is asked about first.** When you ask for a DALi app without saying where it runs, the assistant asks whether you want a desktop window (`tizen-dali-desktop`) or an emulator or device (a Platform project built with GBS).
+
+#### Fixes
+- **A timed-out build no longer leaves compilers running.** On Linux and macOS, a build that reaches its time limit now stops the build script and every process under it, and the error says that the build timed out and after how long.
+- **Emulator screenshots are no longer black when the emulator draws with GL.** `tizen-screenshot` falls back to capturing the emulator window from the host on Linux and macOS. On macOS this needs the Screen Recording permission. See [troubleshooting](troubleshooting.md#an-emulator-screenshot-is-black).
+- **Tizen 11.0 DALi apps are pointed at GBS.** A Native build that cannot find `dali_application.h`, or cannot resolve `Dali::Application::New`, now explains that the app must be built as a Platform project with GBS. The `dali-demo` Platform template no longer starts with a black window on Tizen 11.0. See [troubleshooting](troubleshooting.md#a-dali-app-for-tizen-110-does-not-build-as-a-native-app).
+- **`DISPLAY is not set` names the X server to use.** When an emulator launch on Linux fails because a background service has no `DISPLAY`, the result names the X server that is listening, and the suggested fix relaunches with it. See [troubleshooting](troubleshooting.md#the-emulator-does-not-start-with-display-is-not-set).
+- **A nearly silent playback is diagnosed.** `tizen-dlog-analyzer` reports when the output volume is at 9 % or less, so a playback that works but is barely audible is no longer missed.
 
 ### v1.10.0 (2026-12-14)
 
@@ -304,7 +331,7 @@ The seventh unified release, a patch release. It ships `tizen-sdk-skills` 1.6.1 
 - Tizen AI Extension (vsix) 1.6.1 and the standalone CLI bundle `tizen-sdk-v1.6.1.zip` released alongside.
 
 #### Added
-- A one-page quick guide ([English](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/quick-guide.md), [Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/quick-guide.ko.md)) summarizes what the plugin does, the development flow with all 36 commands, setup per host, common problems, and key locations, so a new user does not have to read the full README first.
+- A one-page quick guide ([English](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.md), [Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.ko.md); the plugin README since version 1.14.0) summarizes what the plugin does, the development flow with all 36 commands, setup per host, common problems, and key locations, so a new user does not have to read the full README first.
 
 #### Changed
 - The bundled DLog Analyzer binaries for Linux, Windows, and macOS are updated to 0.2.9a0. The update validates `exception-detect --category` values in every mode, and the `tls-trust` probe now finds Tizen trust stores, including hash-named certificates and bundle files.
@@ -469,7 +496,7 @@ The first unified release of the `tizen-agent-skills` collection. It ships `tize
   - Tizen SDK 10.0 and higher (installed by the plugin if missing)
 * [tizen-agent-skills on GitHub](https://github.com/Samsung/tizen-agent-skills)
 * [tizen-sdk-skills plugin README](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README.md)
-* tizen-sdk-skills quick guide: [English](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/quick-guide.md), [Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/quick-guide.ko.md)
+* tizen-sdk-skills full README: [English](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README_FULL.md), [Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/README_FULL.ko.md)
 * [tizen-action-skills plugin README](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-action-skills/README.md)
 * [Command Line Interface](../../../baseline-sdk/common-tools/command-line-interface.md)
 * [Smart Development Bridge](../../../baseline-sdk/common-tools/smart-development-bridge.md)
