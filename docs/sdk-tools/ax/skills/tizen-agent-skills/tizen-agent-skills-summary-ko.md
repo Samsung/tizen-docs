@@ -112,6 +112,27 @@ Tizen Agent Skills는 AI 에이전트를 위한 전문 기능 모음으로, Tize
 
 ---
 
+## v1.12.0 변경 사항 (2026-12-21)
+
+tizen-agent-skills v1.12.0은 `tizen-sdk-skills` 1.15.0과 `tizen-action-skills` 1.0.0을 포함하는 열여섯 번째 통합 릴리스입니다. DALi 데스크톱 UI 테스트에서 `capture` 단계로 원하는 시점의 앱 창을 저장할 수 있고, DALi 데스크톱 setup이 Ubuntu 패키지를 직접 설치하며 Ubuntu 24.04에서도 동작합니다. DALi 라이브러리의 계층 구조와 Tizen API가 쓰이는 곳을 설명하는 문서가 추가되었습니다.
+
+### tizen-sdk-skills 플러그인
+- 플러그인 버전 1.14.0 → 1.15.0으로 상향
+- Tizen AI Extension(vsix) 1.15.0 및 독립 실행형 CLI 번들 `tizen-sdk-v1.15.0.zip` 동반 릴리스. 확장 자체 명령은 변경 없음
+- 스킬 36개, 에이전트 30개, 독립 실행형 CLI 명령 38개로 변동 없음
+
+### 추가
+- **DALi 데스크톱 UI 테스트의 화면 캡처**: `uitests/*.txt` 스크립트의 `capture <filename>` 단계가 테스트 성공·실패와 관계없이 그 시점의 앱 창을 `build-uitest/<filename>`로 저장(`.png`가 없으면 붙임). `uitest`가 저장한 PNG 경로를 모두 돌려주므로 어시스턴트가 그림을 열어 화면을 보여 줄 수 있음. 이름에는 영문자, 숫자, `.`, `_`, `-`만 사용. 이 버전 전에 만든 앱은 예전 테스트 훅을 갖고 있어 `uitest`가 멈추고 `src/dali-uitest.h`를 지워 새로 받으라고 안내하며, 어시스턴트는 지우기 전에 사용자에게 먼저 물어봄
+- **DALi 계층 구조와 Tizen API 문서**: `dali-core`, `dali-adaptor`, `dali-ui`의 계층 구조, Tizen API가 쓰이는 곳, DALi 앱에 Tizen API가 필요한 경우를 설명([한국어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-architecture.md), [영어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-architecture.en.md))
+
+### 변경
+- **DALi 데스크톱 setup이 Ubuntu 패키지를 직접 설치**: root이거나 비밀번호 없는 sudo가 있으면 macOS의 Homebrew처럼 `apt-get update`와 `apt-get install`을 직접 실행. 설치된 패키지를 지우지 않고, 다른 apt가 끝나기를 최대 5분 기다리며, 수정한 설정 파일은 유지. 그렇지 않으면 지금처럼 `sudo apt-get install` 명령을 안내. Ubuntu에서는 `setup` 전에 `git`과 `cmake`가 없어도 됨
+
+### 수정 사항
+- **Ubuntu 24.04에서 DALi 데스크톱 setup 동작**: 패키지 목록의 `libcurl4-gnutls-dev`가 `libefl-all-dev`에 필요한 `libcurl4-openssl-dev`와 충돌해 apt가 설치를 거부하던 문제 수정. 이제 `libcurl4-openssl-dev`와 `libfreetype-dev`를 요청하고, 디버깅용 `lldb`를 추가. `libcurl4-gnutls-dev`가 이미 설치되어 있으면 `setup`이 먼저 지우라고 안내
+
+---
+
 ## v1.11.0 변경 사항 (2026-12-20)
 
 tizen-agent-skills v1.11.0은 `tizen-sdk-skills` 1.14.0과 `tizen-action-skills` 1.0.0을 포함하는 열다섯 번째 통합 릴리스입니다. 스킬 두 개가 추가되었습니다. `tizen-dali-desktop`은 DALi3 라이브러리를 내 컴퓨터에서 빌드하고, DALi C++ 앱을 데스크톱 창에서 만들고, 테스트하고, 실행하고, 디버깅하고, RPM으로 패키징합니다. `tizen-gbs-env`는 Mac에서 Platform 프로젝트를 RPM으로 빌드할 수 있도록 GBS를 컨테이너에 구성합니다. Tizen AI Extension 명령 팔레트에 DALi Desktop 명령이 추가되었고, 제한 시간을 넘긴 빌드가 더 이상 컴파일러를 남기지 않습니다.

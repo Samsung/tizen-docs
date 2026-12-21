@@ -4,7 +4,7 @@ Tizen Agent Skills (`tizen-agent-skills`) is Samsung's open-source collection of
 
 The collection works with Claude Code, Cline, Codex CLI, Gemini CLI, and Visual Studio Code. The `tizen-sdk-skills` plugin also ships as a standalone `tizen-sdk` command-line tool that runs the same automation without any AI assistant, which makes it useful in shell scripts and CI pipelines.
 
-Tizen Agent Skills is developed by Samsung and published under the Apache License 2.0 in the [tizen-agent-skills](https://github.com/Samsung/tizen-agent-skills) repository on GitHub. This section describes version 1.11.0, the fifteenth release of the collection as a whole. Each plugin in the repository is versioned independently and has its own README and changelog.
+Tizen Agent Skills is developed by Samsung and published under the Apache License 2.0 in the [tizen-agent-skills](https://github.com/Samsung/tizen-agent-skills) repository on GitHub. This section describes version 1.12.0, the sixteenth release of the collection as a whole. Each plugin in the repository is versioned independently and has its own README and changelog.
 
 ## Plugins in this collection
 
@@ -138,6 +138,25 @@ Each request is routed to a skill such as `tizen-sdk-install`, `tizen-create-pro
 ## Release history
 
 This section documents what changed in each release of the `tizen-agent-skills` collection. Each plugin in the repository is versioned independently; for the full plugin changelogs, see [tizen-sdk-skills](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/CHANGELOG.md) and [tizen-action-skills](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-action-skills/CHANGELOG.md) on GitHub.
+
+### v1.12.0 (2026-12-21)
+
+The sixteenth unified release. It ships `tizen-sdk-skills` 1.15.0 and `tizen-action-skills` 1.0.0. DALi desktop UI tests can now save the app window at any point with a `capture` step, and DALi desktop setup installs its Ubuntu packages itself and works on Ubuntu 24.04. A new document explains how the DALi libraries are layered and where the Tizen API is used.
+
+#### tizen-sdk-skills plugin
+- Plugin version bumped from 1.14.0 to 1.15.0.
+- Tizen AI Extension (vsix) 1.15.0 and the standalone CLI bundle `tizen-sdk-v1.15.0.zip` released alongside. The extension's own commands are unchanged.
+- The skill count stays at 36, the agent count at 30, and the standalone CLI at 38 commands.
+
+#### Added
+- **Screen captures in DALi desktop UI tests.** A `capture <filename>` step in a `uitests/*.txt` script saves the app window at that point, whether the test passes or fails, as `build-uitest/<filename>` (`.png` is added when missing). `uitest` returns the path of every saved PNG, so the assistant can open the pictures and show you the screen. The name may contain only letters, digits, `.`, `_`, and `-`. An app created before this version keeps its old test hook: `uitest` then stops and says to delete `src/dali-uitest.h` so that a current one is written, and the assistant asks you before deleting it. See [DALi desktop development](skills-reference.md#dali-desktop-development).
+- **DALi layers and the Tizen API.** A new document explains how `dali-core`, `dali-adaptor`, and `dali-ui` are layered, where the Tizen API is used, and when a DALi app needs it: [English](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-architecture.en.md), [Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-architecture.md).
+
+#### Changed
+- **DALi desktop setup installs the Ubuntu packages.** When `setup` runs as root or with passwordless sudo, it runs `apt-get update` and `apt-get install` itself, as it already does with Homebrew on macOS. It never removes an installed package, waits up to 5 minutes for another apt to finish, and keeps configuration files you edited. Otherwise it still returns the `sudo apt-get install` command for you to run. `git` and `cmake` no longer have to be installed before `setup` on Ubuntu.
+
+#### Fixes
+- **DALi desktop setup works on Ubuntu 24.04.** The package list asked for `libcurl4-gnutls-dev`, which conflicts with the `libcurl4-openssl-dev` that `libefl-all-dev` needs, so apt refused the install. It now asks for `libcurl4-openssl-dev` and `libfreetype-dev`, and adds `lldb` for debugging. When `libcurl4-gnutls-dev` is already installed, `setup` asks you to remove it first. See [troubleshooting](troubleshooting.md#dali-desktop-setup-fails-with-libcurl4-openssl-dev-is-not-installable).
 
 ### v1.11.0 (2026-12-20)
 

@@ -133,7 +133,7 @@ The skill works through these actions:
 | `create` | Creates an app in `~/dali-apps/<AppName>` with `CMakeLists.txt`, `src/main.cpp`, and Visual Studio Code debug files. The `counter` template adds app logic with a unit test and a UI test script. |
 | `build`, `run` | Builds the app, or builds and starts it in a 1280×720 window. |
 | `test` | Runs the app's CTest unit tests and reports each failed check as `file:line`. |
-| `uitest` | Runs each `uitests/*.txt` script in the app window: clicks views by automation ID, checks label text, and saves a screenshot of each failed step. |
+| `uitest` | Runs each `uitests/*.txt` script in the app window: clicks views by automation ID, checks label text, saves the window at each `capture <filename>` step, and saves a screenshot of each failed step. Returns the paths of the saved PNGs. |
 | `debug` | Runs the app under lldb until a breakpoint, a crash, or a timeout, and returns the stack, the local variables, and the expressions you ask for. |
 | `vscode` | Writes the missing `.vscode/launch.json` and `tasks.json` for debugging with CodeLLDB. Never overwrites existing files. |
 | `package` | Writes an RPM spec and builds a Tizen RPM with GBS on Linux, or on a Mac through `tizen-gbs-env`. Windows is not supported. |
@@ -143,8 +143,9 @@ Notes:
 
 - The desktop app uses the DALi3 API of `dali-ui`, which differs from the DALi2 samples in places such as `Color`, view geometry, and `Timer`. The assistant looks an API up before it writes DALi code.
 - The UI test hook compiles to nothing outside UI test builds, so `build`, `run`, `debug`, and RPM packages carry no test code. A packaged binary that still names the hook fails the RPM build.
-- On Ubuntu, missing apt packages are returned with the `sudo apt-get install` command for you to run; the skill never runs `sudo`. On Windows, `setup` installs Visual Studio 2022 Build Tools, CMake, Ninja, and Git with `winget`.
+- On Ubuntu, `setup` installs missing apt packages itself when it runs as root or with passwordless sudo; otherwise it returns the `sudo apt-get install` command for you to run. The assistant never runs `sudo` itself. On Windows, `setup` installs Visual Studio 2022 Build Tools, CMake, Ninja, and Git with `winget`.
 - In the standalone CLI, the skill is the `dali-desktop` command, for example `tizen-sdk dali-desktop --action run`.
+- For how the DALi libraries are layered and where the Tizen API is used, see the DALi layers document ([English](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-architecture.en.md), [Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-architecture.md)).
 
 ## Certificates
 

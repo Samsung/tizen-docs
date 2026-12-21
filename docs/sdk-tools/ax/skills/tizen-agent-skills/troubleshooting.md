@@ -202,6 +202,14 @@ node bin/tizen-sdk.js --doctor
 
 **How to resolve:** Build the app as a Platform project with GBS. Ask the assistant to create the `dali-demo` Platform project, then build it; on a Mac, the build runs in the `tizen-gbs-env` container. To develop the app in a desktop window first, use `tizen-dali-desktop`.
 
+## DALi desktop setup fails with libcurl4-openssl-dev is not installable
+
+**When you see this:** On Ubuntu 24.04, installing the packages for `tizen-dali-desktop` setup fails with `libefl-all-dev : Depends: libcurl4-openssl-dev but it is not installable` and `you have held broken packages`.
+
+**What it means:** Up to version 1.14.0, the plugin asked for `libcurl4-gnutls-dev`, which conflicts with the `libcurl4-openssl-dev` that `libefl-all-dev` needs.
+
+**How to resolve:** Update the plugin to version 1.15.0 or later and run `setup` again. If `libcurl4-gnutls-dev` is already installed, `setup` returns `sudo apt-get remove -y libcurl4-gnutls-dev`; run it, then run `setup` again.
+
 ## Gemini CLI warns "Skill conflict detected" for every skill
 
 **When you see this:** When Gemini CLI starts, it prints `Skill conflict detected: "tizen-..." from "~/.agents/skills/..." is overriding the same skill from "~/.gemini/skills/..."` for each Tizen skill.
