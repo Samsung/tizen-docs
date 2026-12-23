@@ -123,6 +123,9 @@ To prepare the screen mirroring sink:
 
    > [!NOTE]
    > The `SCMIRRORING_DISPLAY_TYPE_OVERLAY` and `SCMIRRORING_DISPLAY_TYPE_EVAS` display types have been deprecated since Tizen 10.1.
+   > Use the `SCMIRRORING_DISPLAY_TYPE_OVERLAY2` display type instead (since Tizen 11.0).
+
+   Since Tizen 11.0, use the `SCMIRRORING_DISPLAY_TYPE_OVERLAY2` display type with the `tizen_core_wl_window_h` handle of the window where the video is displayed:
 
    ```
        switch (display_type) {
@@ -156,6 +159,22 @@ To prepare the screen mirroring sink:
                return FALSE;
            }
            break;
+       case SCMIRRORING_DISPLAY_TYPE_OVERLAY2: /* Since Tizen 11.0 */
+           if (g_wl_window == NULL) {
+               dlog_print(DLOG_ERROR, LOG_TAG, "g_wl_window is NULL");
+
+               return FALSE;
+           }
+           /* g_wl_window: tizen_core_wl_window_h handle of the window to display the video on */
+           ret = scmirroring_sink_set_display(g_scmirroring, SCMIRRORING_DISPLAY_TYPE_OVERLAY2, (void*)g_wl_window);
+           if (ret != SCMIRRORING_ERROR_NONE) {
+               dlog_print(DLOG_ERROR, LOG_TAG,
+                          "scmirroring_sink_set_display failed [%d], display type [%d]",
+                          ret, display_type);
+
+               return FALSE;
+           }
+           break;
        default:
            dlog_print(DLOG_ERROR, LOG_TAG, "Invalid display type [%d].", display_type);
 
@@ -168,6 +187,7 @@ To prepare the screen mirroring sink:
 
    > [!NOTE]
    > The overlay and Evas object display types (`SCMIRRORING_DISPLAY_TYPE_OVERLAY` and `SCMIRRORING_DISPLAY_TYPE_EVAS`) have been deprecated since Tizen 10.1.
+   > Use the `SCMIRRORING_DISPLAY_TYPE_OVERLAY2` display type instead (since Tizen 11.0).
 
    ```
    #define PACKAGE_NAME "SCREEN_MIRRORING_SINK_APP"
@@ -213,6 +233,42 @@ To prepare the screen mirroring sink:
        default:
            break;
        }
+   }
+   ```
+
+   Since Tizen 11.0, for the `SCMIRRORING_DISPLAY_TYPE_OVERLAY2` display type, create the window using the Tizen Core Wayland API:
+
+   ```
+   #include <tizen_core_wl.h>
+
+   static tizen_core_wl_display_h g_wl_display = NULL;
+   static tizen_core_wl_window_h g_wl_window = NULL;
+
+   static int
+   create_wl_window()
+   {
+       int ret = tizen_core_wl_init();
+       if (ret != TIZEN_CORE_WL_ERROR_NONE)
+           return FALSE;
+
+       ret = tizen_core_wl_display_create(&g_wl_display);
+       if (ret != TIZEN_CORE_WL_ERROR_NONE)
+           return FALSE;
+
+       ret = tizen_core_wl_display_connect(g_wl_display, NULL);
+       if (ret != TIZEN_CORE_WL_ERROR_NONE)
+           return FALSE;
+
+       ret = tizen_core_wl_create_window(g_wl_display, NULL, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, &g_wl_window);
+       if (ret != TIZEN_CORE_WL_ERROR_NONE)
+           return FALSE;
+
+       tizen_core_wl_window_set_type(g_wl_window, TIZEN_CORE_WL_WINDOW_TYPE_TOPLEVEL);
+       tizen_core_wl_window_show(g_wl_window);
+       tizen_core_wl_window_commit(g_wl_window);
+       tizen_core_wl_display_flush(g_wl_display);
+
+       return TRUE;
    }
    ```
 
