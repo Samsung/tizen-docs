@@ -680,7 +680,6 @@
 #### [Overview](/application/native/guides/notification/overview.md)
 #### [Notifications](/application/native/guides/notification/notifications.md)
 #### [Expandable Notifications](/application/native/guides/notification/notification-ex.md)
-#### [Attach Panel](/application/native/guides/notification/attach-panel.md)
 
 ### Alarms and Scheduling
 #### [Overview](/application/native/guides/alarm/overview.md)
