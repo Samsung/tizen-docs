@@ -43,5 +43,12 @@ The problem occurs in the following scenario:
 To display the correct list:
 
 1. Close Visual Studio Code and all baseline tools.
-2. Add the `platform-version.json` file manually to the `<SDK_PATH>/server/sdktools/platform-version/` directory, where `<SDK_PATH>` is the Tizen SDK installation directory.
+2. Open the existing `<SDK_PATH>/server/sdktools/platform-version/platform-version.json` file, where `<SDK_PATH>` is the Tizen SDK installation directory. Add the required versions to `platformVersions`, `tvSamsungPlatformVersion`, or both, as needed. If a required field is missing, add it. Put each version in double quotation marks and separate entries with commas. Keep any existing entries. For example, a file containing both fields can look like this:
+
+   ```json
+   {
+     "platformVersions": ["10.0", "9.0", "8.0"],
+     "tvSamsungPlatformVersion": ["10.0"]
+   }
+   ```
 3. Open Visual Studio Code and the Package Manager again. The Advanced SDK Installation tab now shows the correct list.
