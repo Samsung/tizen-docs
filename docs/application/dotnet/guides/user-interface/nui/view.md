@@ -45,7 +45,7 @@ The `Orientation` of `View` is the rotation from its default orientation. `Scale
 
 `Orientation` and `Scale` of `View` are also affected by the transforms of its parent. In the final calculation of `View`, `Orientation` and `Scale` of parents are first applied to the child `View` with parent's `PivotPoint`, and then `Orientation` and `Scale` of child are applied.
 
-The following examples demonstrate the rotation and scaling that change `Orientation` and `Scale` respectively. **View A** is a child of **View B**. Therefore, transforms of **A** only affects **A**. However, the transforms of parent **B** influences its child **A**. The black dot in the figure is `PivotPoint` that is used by the transforms.
+The following examples demonstrate the rotation and scaling that change `Orientation` and `Scale` respectively. **View A** is a child of **View B**. Therefore, transforms of **A** only affect **A**. However, the transforms of parent **B** influence its child **A**. The black dot in the figure is `PivotPoint` that is used by the transforms.
 
 **Figure: Rotation and Scaling.**
 
@@ -74,7 +74,7 @@ NUI also provides directional navigation between each `View` using arrow keys on
 
 - [View.RightFocusableView](/application/dotnet/api/TizenFX/latest/api/Tizen.NUI.BaseComponents.View.html#Tizen_NUI_BaseComponents_View_RightFocusableView)
 
-When an arrow key is pressed and the current `View` has next `FocusableView` for that direction, the system passes focus to the next `FocusableView`. However, if the current `View` does not have the next `FocusableView` for the direction or the next `ForcusableView` is not on the window, the property returns `NULL` and no change occurs.
+When an arrow key is pressed and the current `View` has next `FocusableView` for that direction, the system passes focus to the next `FocusableView`. However, if the current `View` does not have the next `FocusableView` for the direction or the next `FocusableView` is not on the window, the property returns `NULL` and no change occurs.
 
 
 <a name="3"></a>

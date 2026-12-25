@@ -11,7 +11,7 @@
 > [!NOTE]
 > Only `Columns` property is supported on Tizen 5.5.
 
-`GridLayout` is a grid box for the two dimensional layout. It constraints the x and y position, width, and height of the child actors. It positions the children in a grid form, where the size of each column and row is set to the largest size of the cells belonging to their axis.
+`GridLayout` is a grid box for the two dimensional layout. It constrains the x and y position, width, and height of the child actors. It positions the children in a grid form, where the size of each column and row is set to the largest size of the cells belonging to their axis.
 
 Two types of properties affect the `GridLayout`. One is the property for the grid layout and the other is the property that affects the specified child.
 
@@ -108,10 +108,10 @@ The following table describes the properties that affect the specified child:
 | -----------------------| --------------- | ----------- |
 | `Column`               | int             | Gets or sets the column index of the child. |
 | `Row`                  | int             | Gets or sets the row index of the child. |
-| `ColumnSpan`           | int             | Gets or sets the number of columns that the child occupy. |
-| `RowSpan`              | int             | Gets or sets the number of rows that the child occupy. |
-| `HorizontalStretch`    | StretchFlags    | Gets or sets the value how child is resized within horizontal space of the cell where child occupy. |
-| `VerticalStretch`      | StretchFlags    | Gets or sets the value how child is resized within vertical space of the cell where child occupy. |
+| `ColumnSpan`           | int             | Gets or sets the number of columns that the child occupies. |
+| `RowSpan`              | int             | Gets or sets the number of rows that the child occupies. |
+| `HorizontalStretch`    | StretchFlags    | Gets or sets how the child is resized within the horizontal space of the cell that the child occupies. |
+| `VerticalStretch`      | StretchFlags    | Gets or sets how the child is resized within the vertical space of the cell that the child occupies. |
 | `HorizontalAlignment`  | Alignment       | Gets or sets the horizontal alignment of the child within the cell. |
 | `VerticalAlignment`    | Alignment       | Gets or sets the vertical alignment of the child within the cell. |
 

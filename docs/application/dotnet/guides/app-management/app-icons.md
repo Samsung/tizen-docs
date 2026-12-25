@@ -58,7 +58,7 @@ To enable your application to use the application icon functionality, follow the
     2. To use the methods and properties of the Tizen.Applications.Shortcut namespace, include it in your application:
 
         ```csharp
-        using Tizen.Application.Shortcut;
+        using Tizen.Applications.Shortcut;
         ```
 
 <a name="create"></a>

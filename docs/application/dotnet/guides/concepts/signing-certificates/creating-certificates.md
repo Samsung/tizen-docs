@@ -33,7 +33,7 @@ A Certificate profile contains the author certificate and distributor certificat
 
     Select **Device Type** and click **Next**.
 
-    ![Select a the device type](media/certification_guide6.png)
+    ![Select the device type](media/certification_guide6.png)
 
 4. <a name="create_new_or_select_old_profile"></a>Create new or select old profile
 
