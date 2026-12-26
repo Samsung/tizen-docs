@@ -112,6 +112,31 @@ Tizen Agent Skills는 AI 에이전트를 위한 전문 기능 모음으로, Tize
 
 ---
 
+## v1.13.0 변경 사항 (2026-12-26)
+
+tizen-agent-skills v1.13.0은 `tizen-sdk-skills` 1.16.0과 `tizen-action-skills` 1.0.0을 포함하는 열일곱 번째 통합 릴리스입니다. DALi 데스크톱 setup이 받는 DALi 커밋을 매일 밤 시험하고, 릴리스 때 그 시험을 통과한 커밋으로 갱신합니다. DALi 데스크톱 `check`와 `setup`은 작업 공간이 다른 커밋에 있으면 알려 줍니다. 네이티브 Basic UI 템플릿은 더 이상 제공하지 않습니다.
+
+### tizen-sdk-skills 플러그인
+- 플러그인 버전 1.15.0 → 1.16.0으로 상향
+- Tizen AI Extension(vsix) 1.16.0 및 독립 실행형 CLI 번들 `tizen-sdk-v1.16.0.zip` 동반 릴리스. 확장 자체 명령은 변경 없음
+- 스킬 36개, 에이전트 30개, 독립 실행형 CLI 명령 38개로 변동 없음
+
+### 추가
+- **최신 DALi nightly 시험**: 프로젝트 CI가 매일 Ubuntu 24.04에서 `tizen-dali-desktop`으로 최신 `dali-core`, `dali-adaptor`, `dali-ui`를 빌드하고, `counter` 샘플 앱을 만들어 빌드, 단위 테스트, UI 테스트를 하고 DALi API를 조회. 릴리스 전에 고정 커밋을 마지막으로 통과한 실행의 커밋으로 갱신. nightly 시험과 고정 커밋 갱신 방법을 설명하는 가이드 추가([한국어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-nightly-ci.md), [영어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-nightly-ci.en.md))
+
+### 변경
+- **DALi 고정 커밋**: `setup`이 2026-12-26 nightly 시험에서 빌드하고 시험한 커밋을 받음. `dali-core` `6d47a75`, `dali-adaptor` `14ba894`, `dali-ui` `da9a20a`
+- **DALi 데스크톱 `check`와 `setup`이 오래된 작업 공간을 알림**: `setup`은 `~/dali-workspace`에 이미 있는 DALi 폴더를 바꾸지 않아, 예전 플러그인 버전이 만든 작업 공간은 예전 커밋에 머묾. 이제 `check`와 `setup`이 고정 커밋에 있지 않은 폴더를 알려 주고, `setup --skip-deps` 전에 옮길 폴더를 경고로 안내. 자동으로 옮기지는 않으며, `setup --latest`는 경고하지 않음
+- **DALi 계층 구조 문서**: 계층을 코드 의존 관계와 실행 중 그리기 흐름 두 가지로 보여 주고, 각 계층을 더 자세히 설명하며, `dali-adaptor` 아래에서 Tizen C API가 있는 곳과 앱이 DALi API와 함께 쓰는 방법을 설명([한국어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-architecture.md), [영어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-architecture.en.md))
+
+### 제거
+- **네이티브 Basic UI 템플릿**: 플러그인이 더 이상 제공하지 않으며, 프로젝트 목록 조회나 생성 때 SDK에 템플릿을 복사하지 않음. `ServiceApp`처럼 SDK가 제공하는 네이티브 템플릿을 사용. 예전 플러그인 버전이 SDK에 복사한 Basic UI 템플릿은 지우지 않지만 더 이상 표시하거나 생성하지 않으므로, SDK의 `platforms/tizen-X.Y/tizen/samples/Template/Native/BasicUI`를 지워도 됨
+
+### 수정 사항
+- **Codex 샌드박스에서 빈 템플릿 목록**: 템플릿을 찾지 못했고 샌드박스가 SDK 아래 쓰기를 막으면 오류가 그 사실을 알려, Codex가 권한을 올려 다시 실행
+
+---
+
 ## v1.12.0 변경 사항 (2026-12-21)
 
 tizen-agent-skills v1.12.0은 `tizen-sdk-skills` 1.15.0과 `tizen-action-skills` 1.0.0을 포함하는 열여섯 번째 통합 릴리스입니다. DALi 데스크톱 UI 테스트에서 `capture` 단계로 원하는 시점의 앱 창을 저장할 수 있고, DALi 데스크톱 setup이 Ubuntu 패키지를 직접 설치하며 Ubuntu 24.04에서도 동작합니다. DALi 라이브러리의 계층 구조와 Tizen API가 쓰이는 곳을 설명하는 문서가 추가되었습니다.

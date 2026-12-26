@@ -192,7 +192,7 @@ node bin/tizen-sdk.js --doctor
 
 **What it means:** The template copy carried a fixed API version 10.0 in `tizen-manifest.xml`, while the project files named 11.0.
 
-**How to resolve:** Update the plugin and ask to "Show me the app templates". Listing the templates repairs template copies that are still identical to the shipped template. Then create the project again, or set the `api-version` attribute of the `<manifest>` element in your existing project to `11.0`. From version 1.5.0 the Basic UI template is no longer listed; create it by name, for example "Create a native project from the BasicUI template".
+**How to resolve:** Set the `api-version` attribute of the `<manifest>` element in your existing project to `11.0`, or create the project again. From version 1.16.0 the plugin no longer ships the Basic UI template; create the project from a template that the SDK ships, such as `ServiceApp`.
 
 ## A DALi app for Tizen 11.0 does not build as a Native app
 
@@ -209,6 +209,14 @@ node bin/tizen-sdk.js --doctor
 **What it means:** Up to version 1.14.0, the plugin asked for `libcurl4-gnutls-dev`, which conflicts with the `libcurl4-openssl-dev` that `libefl-all-dev` needs.
 
 **How to resolve:** Update the plugin to version 1.15.0 or later and run `setup` again. If `libcurl4-gnutls-dev` is already installed, `setup` returns `sudo apt-get remove -y libcurl4-gnutls-dev`; run it, then run `setup` again.
+
+## DALi desktop warns that the workspace is not at the pinned commits
+
+**When you see this:** `tizen-dali-desktop` `check` or `setup` returns a warning such as `dali-core is at ae9c8e3 (pinned 6d47a75)`, and the result lists the folders in `pin_drift`.
+
+**What it means:** The DALi folders in `~/dali-workspace` are on other commits than the ones this plugin version pins. `setup` never replaces an existing folder, so a workspace made by an earlier plugin version, or one updated with `setup --latest` or `git pull`, stays on its own commits.
+
+**How to resolve:** If you moved the commits on purpose, you can ignore the warning. Otherwise, move the folders that the warning names out of `~/dali-workspace` and run `setup --skip-deps` again; it downloads and builds the pinned commits. The assistant moves the folders only after you agree.
 
 ## Gemini CLI warns "Skill conflict detected" for every skill
 

@@ -4,7 +4,7 @@ Tizen Agent Skills (`tizen-agent-skills`) is Samsung's open-source collection of
 
 The collection works with Claude Code, Cline, Codex CLI, Gemini CLI, and Visual Studio Code. The `tizen-sdk-skills` plugin also ships as a standalone `tizen-sdk` command-line tool that runs the same automation without any AI assistant, which makes it useful in shell scripts and CI pipelines.
 
-Tizen Agent Skills is developed by Samsung and published under the Apache License 2.0 in the [tizen-agent-skills](https://github.com/Samsung/tizen-agent-skills) repository on GitHub. This section describes version 1.12.0, the sixteenth release of the collection as a whole. Each plugin in the repository is versioned independently and has its own README and changelog.
+Tizen Agent Skills is developed by Samsung and published under the Apache License 2.0 in the [tizen-agent-skills](https://github.com/Samsung/tizen-agent-skills) repository on GitHub. This section describes version 1.13.0, the seventeenth release of the collection as a whole. Each plugin in the repository is versioned independently and has its own README and changelog.
 
 ## Plugins in this collection
 
@@ -138,6 +138,29 @@ Each request is routed to a skill such as `tizen-sdk-install`, `tizen-create-pro
 ## Release history
 
 This section documents what changed in each release of the `tizen-agent-skills` collection. Each plugin in the repository is versioned independently; for the full plugin changelogs, see [tizen-sdk-skills](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/CHANGELOG.md) and [tizen-action-skills](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-action-skills/CHANGELOG.md) on GitHub.
+
+### v1.13.0 (2026-12-26)
+
+The seventeenth unified release. It ships `tizen-sdk-skills` 1.16.0 and `tizen-action-skills` 1.0.0. The DALi commits that DALi desktop setup downloads are now tested every night, and the release moves them to commits that passed that test. DALi desktop `check` and `setup` tell you when your workspace is on other commits. The plugin no longer ships the native Basic UI template.
+
+#### tizen-sdk-skills plugin
+- Plugin version bumped from 1.15.0 to 1.16.0.
+- Tizen AI Extension (vsix) 1.16.0 and the standalone CLI bundle `tizen-sdk-v1.16.0.zip` released alongside. The extension's own commands are unchanged.
+- The skill count stays at 36, the agent count at 30, and the standalone CLI at 38 commands.
+
+#### Added
+- **Nightly test of the newest DALi.** Every day, the project's CI builds the newest `dali-core`, `dali-adaptor`, and `dali-ui` on Ubuntu 24.04 with `tizen-dali-desktop`, then creates, builds, unit-tests, and UI-tests the `counter` sample app and looks up a DALi API. Before each release, the pinned DALi commits are moved to the commits of the last passed run. A new guide describes the nightly test and how the pinned commits are updated: [English](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-nightly-ci.en.md), [Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-nightly-ci.md).
+
+#### Changed
+- **DALi pinned commits.** `setup` now downloads the commits the nightly test built and tested on 2026-12-26: `dali-core` `6d47a75`, `dali-adaptor` `14ba894`, and `dali-ui` `da9a20a`.
+- **DALi desktop `check` and `setup` report an outdated workspace.** `setup` never replaces a DALi folder that is already in `~/dali-workspace`, so a workspace made by an earlier plugin version stays on its old commits. `check` and `setup` now list each folder that is not at the pinned commit and warn you which folders to move before `setup --skip-deps`. Nothing is moved for you, and `setup --latest` gives no warning. See [troubleshooting](troubleshooting.md#dali-desktop-warns-that-the-workspace-is-not-at-the-pinned-commits).
+- **DALi layers document.** The document shows the layers both as code dependencies and as the drawing flow at run time, describes each layer in more detail, and explains where the Tizen C API sits below `dali-adaptor` and how an app can use it together with the DALi API: [English](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-architecture.en.md), [Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/dali-desktop/dali-desktop-architecture.md).
+
+#### Removed
+- **Native Basic UI template.** The plugin no longer ships it, and listing or creating projects no longer copies templates into the SDK. Use a native template that the SDK ships, such as `ServiceApp`. A Basic UI template that an earlier plugin version copied into the SDK is not deleted, but it is no longer listed or created; you can delete `platforms/tizen-X.Y/tizen/samples/Template/Native/BasicUI` from the SDK.
+
+#### Fixes
+- **An empty template list in a Codex sandbox.** When no templates are found and the sandbox does not allow writing under the SDK, the error now says so, and Codex re-runs the command with escalated permissions.
 
 ### v1.12.0 (2026-12-21)
 
