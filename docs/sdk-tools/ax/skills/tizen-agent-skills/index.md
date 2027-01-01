@@ -4,7 +4,7 @@ Tizen Agent Skills (`tizen-agent-skills`) is Samsung's open-source collection of
 
 The collection works with Claude Code, Cline, Codex CLI, Gemini CLI, and Visual Studio Code. The `tizen-sdk-skills` plugin also ships as a standalone `tizen-sdk` command-line tool that runs the same automation without any AI assistant, which makes it useful in shell scripts and CI pipelines.
 
-Tizen Agent Skills is developed by Samsung and published under the Apache License 2.0 in the [tizen-agent-skills](https://github.com/Samsung/tizen-agent-skills) repository on GitHub. This section describes version 1.13.0, the seventeenth release of the collection as a whole. Each plugin in the repository is versioned independently and has its own README and changelog.
+Tizen Agent Skills is developed by Samsung and published under the Apache License 2.0 in the [tizen-agent-skills](https://github.com/Samsung/tizen-agent-skills) repository on GitHub. This section describes version 1.14.0, the eighteenth release of the collection as a whole. Each plugin in the repository is versioned independently and has its own README and changelog.
 
 ## Plugins in this collection
 
@@ -138,6 +138,27 @@ Each request is routed to a skill such as `tizen-sdk-install`, `tizen-create-pro
 ## Release history
 
 This section documents what changed in each release of the `tizen-agent-skills` collection. Each plugin in the repository is versioned independently; for the full plugin changelogs, see [tizen-sdk-skills](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/CHANGELOG.md) and [tizen-action-skills](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-action-skills/CHANGELOG.md) on GitHub.
+
+### v1.14.0 (2027-01-01)
+
+The eighteenth unified release. It ships `tizen-sdk-skills` 1.17.0 and `tizen-action-skills` 1.0.0. `tizen-create-emulator` can now change an emulator's CPU count and choose its GL backend, and a TV emulator on an Apple Silicon Mac boots with its own CPU count. The DALi commits that DALi desktop setup downloads move to the commits the nightly test passed on 2026-12-31.
+
+#### tizen-sdk-skills plugin
+- Plugin version bumped from 1.16.0 to 1.17.0.
+- Tizen AI Extension (vsix) 1.17.0 and the standalone CLI bundle `tizen-sdk-v1.17.0.zip` released alongside. The extension's own commands are unchanged.
+- The skill count stays at 36, the agent count at 30, and the standalone CLI at 38 commands.
+
+#### Added
+- **Emulator CPU count.** Ask, for example, "Set my-vm to 2 CPUs". `tizen-create-emulator` sets the number of CPUs a powered-off emulator boots with (`modify --cpu-count N`), from 1 to the host's logical CPU count; emulators made from the SDK templates start with 4. The emulator manager has no option for it, so the plugin edits the emulator's `vm_config.xml` and `vm_launch.conf`. It changes nothing when the emulator is running, and the result reports the CPU count read back after the change. In the standalone CLI: `tizen-sdk emulator-manager --action modify --vm-name my-vm --cpu-count 2`.
+- **Emulator GL backend.** `--virgl yes` selects virgl and `--virgl no` selects the older YaGL, when you create or modify an emulator. To turn GL acceleration off on a virgl emulator, pass `--hw-gl-acceleration no --virgl no` together. A TV emulator that boots through emulator-v2 on an Apple Silicon Mac always uses VirGL. An SDK whose emulator manager predates the option fails with `'-z' is not a valid option`, and the error tells you to update the SDK packages. See [troubleshooting](troubleshooting.md#creating-or-modifying-an-emulator-fails-because-the-emulator-manager-is-too-old).
+- **Emulator CPU count and GL backend guide**: [English](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/emulator/emulator-cpu-virgl-guide.en.md), [Korean](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/emulator/emulator-cpu-virgl-guide.ko.md).
+
+#### Changed
+- **Options that apply to create and modify only.** Other emulator actions, such as launch, detail, and reset, now refuse `--virgl`, `--hw-gl-acceleration`, and `--hw-virtualization` instead of ignoring them. `--cpu-count` applies to modify only.
+- **DALi pinned commits.** `setup` now downloads the commits the nightly test built and tested on 2026-12-31: `dali-core` `3d9a1e0`, `dali-adaptor` `e5b58e3`, and `dali-ui` `05b3d1e`.
+
+#### Fixes
+- **A TV emulator on an Apple Silicon Mac always had 2 CPUs.** The emulator-v2 launch settings did not copy the CPU count from the emulator, so it always booted with 2. It now boots with the emulator's own CPU count.
 
 ### v1.13.0 (2026-12-26)
 

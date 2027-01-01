@@ -334,6 +334,14 @@ Do not delete the lock file while its holder runs. Two collectors on the same di
 
 **How to resolve:** Update the plugin and run the setup script again. From version 1.13.0, the setup scripts remove the older version directories under `~/<dot-dir>/plugins/cache/tizen-platform/tizen-sdk-skills/`, as the Tizen AI Extension does.
 
+## Creating or modifying an emulator fails because the emulator manager is too old
+
+**When you see this:** `tizen-create-emulator` with `--virgl` fails, and the result says that the SDK's emulator manager does not know the option `-z`, with the emulator manager's own message `'-z' is not a valid option`.
+
+**What it means:** `--virgl` is passed to the SDK's emulator manager (`em-cli`) as `-z`, and the installed emulator manager is older than that option. Nothing was changed, and a failed create leaves no emulator behind.
+
+**How to resolve:** Update the SDK packages, for example by asking "Update the Tizen SDK packages", then run the same request again. The result's suggested fix carries the exact command to run again, `--virgl` included.
+
 ## An emulator does not start on Windows
 
 **When you see this:** On Windows, launching an emulator fails, and `em-cli` reports `Error: Failed to start this VM.`
