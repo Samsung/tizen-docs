@@ -112,6 +112,29 @@ Tizen Agent Skills는 AI 에이전트를 위한 전문 기능 모음으로, Tize
 
 ---
 
+## v1.14.0 변경 사항 (2027-01-01)
+
+tizen-agent-skills v1.14.0은 `tizen-sdk-skills` 1.17.0과 `tizen-action-skills` 1.0.0을 포함하는 열여덟 번째 통합 릴리스입니다. `tizen-create-emulator`로 에뮬레이터의 CPU 수와 GL 백엔드를 바꿀 수 있고, Apple Silicon Mac의 TV 에뮬레이터가 자기 CPU 수로 부팅합니다. DALi 데스크톱 setup이 받는 DALi 커밋은 2026-12-31 nightly 시험을 통과한 커밋으로 갱신되었습니다.
+
+### tizen-sdk-skills 플러그인
+- 플러그인 버전 1.16.0 → 1.17.0으로 상향
+- Tizen AI Extension(vsix) 1.17.0 및 독립 실행형 CLI 번들 `tizen-sdk-v1.17.0.zip` 동반 릴리스. 확장 자체 명령은 변경 없음
+- 스킬 36개, 에이전트 30개, 독립 실행형 CLI 명령 38개로 변동 없음
+
+### 추가
+- **에뮬레이터 CPU 수 변경**: "my-vm을 CPU 2개로 바꿔줘"처럼 요청하면 `tizen-create-emulator`가 꺼져 있는 에뮬레이터의 CPU 수를 1부터 호스트 논리 CPU 수까지 바꿈(`modify --cpu-count N`). SDK 템플릿으로 만든 에뮬레이터는 처음에 4개. 에뮬레이터 매니저에 이 옵션이 없어 플러그인이 에뮬레이터의 `vm_config.xml`과 `vm_launch.conf`를 직접 수정하며, 에뮬레이터가 실행 중이면 아무것도 바꾸지 않음. 결과에는 변경 후 다시 읽은 CPU 수가 들어 있음. 독립 실행형 CLI: `tizen-sdk emulator-manager --action modify --vm-name my-vm --cpu-count 2`
+- **에뮬레이터 GL 백엔드 선택**: 에뮬레이터를 만들거나 바꿀 때 `--virgl yes`는 virgl, `--virgl no`는 이전 방식인 YaGL을 선택. virgl 에뮬레이터에서 GL 가속을 끄려면 `--hw-gl-acceleration no --virgl no`를 함께 지정. Apple Silicon Mac에서 emulator-v2로 부팅하는 TV 에뮬레이터는 항상 VirGL을 씀. 에뮬레이터 매니저가 이 옵션보다 오래된 SDK는 `'-z' is not a valid option`으로 실패하고, 오류가 SDK 패키지 업데이트를 안내
+- **에뮬레이터 CPU 수와 GL 백엔드 가이드**([한국어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/emulator/emulator-cpu-virgl-guide.ko.md), [영어](https://github.com/Samsung/tizen-agent-skills/blob/main/tizen-sdk-skills/docs/emulator/emulator-cpu-virgl-guide.en.md))
+
+### 변경
+- **create와 modify에서만 쓰는 옵션**: launch, detail, reset 같은 다른 에뮬레이터 동작은 `--virgl`, `--hw-gl-acceleration`, `--hw-virtualization`을 무시하지 않고 거부. `--cpu-count`는 modify에서만 사용
+- **DALi 고정 커밋**: `setup`이 2026-12-31 nightly 시험에서 빌드하고 시험한 커밋을 받음. `dali-core` `3d9a1e0`, `dali-adaptor` `e5b58e3`, `dali-ui` `05b3d1e`
+
+### 수정 사항
+- **Apple Silicon Mac의 TV 에뮬레이터가 늘 CPU 2개였던 문제**: emulator-v2 실행 설정이 에뮬레이터의 CPU 수를 복사하지 않아 항상 2개로 부팅하던 것을, 이제 에뮬레이터 자신의 CPU 수로 부팅
+
+---
+
 ## v1.13.0 변경 사항 (2026-12-26)
 
 tizen-agent-skills v1.13.0은 `tizen-sdk-skills` 1.16.0과 `tizen-action-skills` 1.0.0을 포함하는 열일곱 번째 통합 릴리스입니다. DALi 데스크톱 setup이 받는 DALi 커밋을 매일 밤 시험하고, 릴리스 때 그 시험을 통과한 커밋으로 갱신합니다. DALi 데스크톱 `check`와 `setup`은 작업 공간이 다른 커밋에 있으면 알려 줍니다. 네이티브 Basic UI 템플릿은 더 이상 제공하지 않습니다.
